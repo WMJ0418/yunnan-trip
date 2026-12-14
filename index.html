@@ -1,0 +1,2264 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>彩云之南 · 12/28–1/3 云南跨年专属攻略</title>
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="云南跨年攻略" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="theme-color" content="#0f766e" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2222%22 fill=%22%230f766e%22/><text x=%2250%22 y=%2268%22 font-size=%2256%22 text-anchor=%22middle%22>🏔️</text></svg>" />
+  <style>
+    :root {
+      --bg: #f4f7f6;
+      --surface: #ffffff;
+      --surface-2: #edf2f0;
+      --border: #d9e3df;
+      --text: #162420;
+      --muted: #5a6e67;
+      --primary: #0f766e;
+      --primary-fg: #ffffff;
+      --ny: #e11d48;
+      --r-nw: #0ea5e9;
+      --r-s: #10b981;
+      --r-se: #8b5cf6;
+      --map-fill: #e8f1ee;
+      --map-fill-2: #f4f8f6;
+      --river: #38bdf8;
+      --shadow: 0 4px 20px rgba(15, 36, 32, 0.06);
+    }
+
+    [data-theme="dark"] {
+      --bg: #0f171a;
+      --surface: #162226;
+      --surface-2: #1e2d33;
+      --border: #2c3f47;
+      --text: #ecf3f1;
+      --muted: #93a9a2;
+      --primary: #2dd4bf;
+      --primary-fg: #08201e;
+      --ny: #fb7185;
+      --r-nw: #38bdf8;
+      --r-s: #34d399;
+      --r-se: #a78bfa;
+      --map-fill: #1b2d33;
+      --map-fill-2: #162429;
+      --river: #38bdf8;
+      --shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
+      font-size: 14px;
+      line-height: 1.55;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 18px 16px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .title-group h1 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+    }
+
+    .title-group p {
+      margin: 3px 0 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 6px 13px;
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+      font-family: inherit;
+      white-space: nowrap;
+    }
+
+    .btn:hover { border-color: var(--primary); }
+
+    .btn.active {
+      background: var(--primary);
+      color: var(--primary-fg);
+      border-color: var(--primary);
+    }
+
+    .btn.ny-highlight {
+      border-color: var(--ny);
+      color: var(--ny);
+    }
+
+    .btn.ny-highlight.active {
+      background: var(--ny);
+      color: #ffffff;
+      border-color: var(--ny);
+    }
+
+    .btn-square {
+      border-radius: 8px;
+      padding: 5px 10px;
+    }
+
+    /* Plan Selector Grid (3 Plans) */
+    .filter-section {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .plan-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 900px) {
+      .plan-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+
+    .plan-card {
+      text-align: left;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 14px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-family: inherit;
+      color: var(--text);
+      transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .plan-card:hover { border-color: var(--primary); }
+
+    .plan-card.active {
+      border-color: var(--primary);
+      background: var(--surface-2);
+      box-shadow: var(--shadow);
+    }
+
+    .plan-card-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .plan-card-sub {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .plan-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 2px;
+    }
+
+    .plan-tag {
+      font-size: 11.5px;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+
+    .plan-card.active .plan-tag {
+      background: var(--surface);
+    }
+
+    .pills-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+
+    .pills-row::-webkit-scrollbar { display: none; }
+
+    .pill-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    /* Workspace Grid */
+    .workspace {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+
+    @media (min-width: 960px) {
+      .workspace {
+        grid-template-columns: minmax(0, 1.35fr) minmax(350px, 0.95fr);
+      }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    /* Map Card */
+    .map-card {
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .map-stage {
+      position: relative;
+      width: 100%;
+      background: radial-gradient(circle at 50% 45%, var(--surface) 0%, var(--bg) 100%);
+      overflow: hidden;
+    }
+
+    .map-toolbar {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      z-index: 5;
+      display: flex;
+      gap: 4px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 4px;
+      box-shadow: var(--shadow);
+    }
+
+    .map-toolbar button {
+      border: none;
+      background: transparent;
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .map-toolbar button:hover {
+      background: var(--surface-2);
+      color: var(--primary);
+    }
+
+    #yunnan-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      cursor: grab;
+      user-select: none;
+      touch-action: none;
+    }
+
+    #yunnan-svg.dragging { cursor: grabbing; }
+
+    .map-tooltip {
+      position: absolute;
+      pointer-events: none;
+      z-index: 10;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 12px;
+      box-shadow: var(--shadow);
+      white-space: nowrap;
+      opacity: 0;
+      transform: translate(-50%, -115%);
+      transition: opacity 0.12s ease;
+    }
+
+    .map-tooltip.visible { opacity: 1; }
+
+    .map-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--muted);
+      background: var(--surface);
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .scale-bar {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .scale-line {
+      width: 64px;
+      height: 6px;
+      border: 1px solid var(--muted);
+      border-top: none;
+      position: relative;
+    }
+
+    .scale-line::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 2px;
+      bottom: 0;
+      width: 1px;
+      background: var(--muted);
+    }
+
+    /* Sidebar */
+    .sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .detail-card {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .detail-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .route-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 500;
+    }
+
+    .spot-heading {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .spot-heading h2 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .badge.ny {
+      border-color: var(--ny);
+      color: var(--ny);
+      background: transparent;
+    }
+
+    .transit-banner {
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      line-height: 1.45;
+    }
+
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      border-left: 2px solid var(--border);
+      padding-left: 12px;
+      margin-left: 4px;
+    }
+
+    .tl-item {
+      position: relative;
+      font-size: 13px;
+    }
+
+    .tl-item::before {
+      content: "";
+      position: absolute;
+      left: -17px;
+      top: 6px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--primary);
+      border: 2px solid var(--surface);
+    }
+
+    .tl-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--primary);
+      margin-right: 6px;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      padding: 10px;
+      border-radius: 10px;
+      background: var(--surface-2);
+    }
+
+    .meta-label {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+
+    .meta-val {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .info-block {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .info-block-title {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .info-block p {
+      margin: 0;
+      font-size: 13px;
+      color: var(--text);
+    }
+
+    .detail-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Quick Jump List */
+    .list-card {
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .list-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .list-header span.count {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .spot-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-height: 250px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .spot-row {
+      width: 100%;
+      text-align: left;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 8px 10px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-family: inherit;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .spot-row:hover { border-color: var(--primary); }
+
+    .spot-row.active {
+      background: var(--surface-2);
+      border-color: var(--primary);
+    }
+
+    .spot-row-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .spot-row-name {
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .spot-row-sub {
+      font-size: 12px;
+      color: var(--muted);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .spot-row-days {
+      font-size: 12px;
+      color: var(--muted);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* Bottom Sections */
+    .bottom-2col {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 820px) {
+      .bottom-2col { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    .tip-card {
+      padding: 15px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .tip-card h3 {
+      margin: 0;
+      font-size: 14.5px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .tip-card p {
+      margin: 0;
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .checklist {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 7px 10px;
+      border-radius: 9px;
+      background: var(--surface-2);
+      cursor: pointer;
+      font-size: 12.5px;
+      user-select: none;
+    }
+
+    .check-item input {
+      margin-top: 2px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .check-item.done span {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+
+    .budget-rows {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .budget-box {
+      padding: 9px 10px;
+      border-radius: 9px;
+      background: var(--surface-2);
+    }
+
+    .budget-total {
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 700;
+      font-size: 13.5px;
+    }
+
+    /* Detailed Packing List */
+    .packing-card {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .packing-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .packing-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 720px) {
+      .packing-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (min-width: 1080px) {
+      .packing-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+
+    .pack-group {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .pack-group-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      padding-bottom: 4px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .pack-group-count {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .pack-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 5px 7px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 12.5px;
+      user-select: none;
+      transition: background-color 0.12s ease;
+    }
+
+    .pack-item:hover {
+      background: var(--surface);
+    }
+
+    .pack-item input {
+      margin-top: 2px;
+      accent-color: var(--primary);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .pack-item.done span {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+
+    .safety-note {
+      padding: 10px 12px;
+      border-radius: 9px;
+      background: var(--surface-2);
+      border-left: 3px solid var(--ny);
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    @keyframes pulseHalo {
+      0%, 100% { transform: scale(1); opacity: 0.85; }
+      50% { transform: scale(1.42); opacity: 0.2; }
+    }
+
+    .pin-halo {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: pulseHalo 2s ease-in-out infinite;
+    }
+
+    @keyframes dashFlow {
+      to { stroke-dashoffset: -24; }
+    }
+
+    .route-flow {
+      animation: dashFlow 1.8s linear infinite;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header class="header">
+      <div class="title-group">
+        <h1>彩云之南 · 12/28–1/3 云南跨年专属攻略</h1>
+        <p>情侣两人 · 贵阳高铁出发 → 1月3日晚直飞成都 · 7天6晚三方案对比</p>
+      </div>
+      <div>
+        <button id="theme-toggle" type="button" class="btn">切换深色主题</button>
+      </div>
+    </header>
+
+    <!-- 3-Plan Selector & Day Pills -->
+    <section class="filter-section" aria-label="跨年方案与日程选择">
+      <div id="plan-grid" class="plan-grid"></div>
+      <div id="day-pills" class="pills-row" role="tablist" aria-label="日程切换"></div>
+    </section>
+
+    <!-- Main 2-Column Workspace -->
+    <main class="workspace">
+      <!-- Map Card -->
+      <section class="card map-card" aria-label="云南跨年行程交互地图">
+        <div class="map-stage" id="map-stage">
+          <div class="map-toolbar" aria-label="地图缩放控制">
+            <button id="zoom-in" type="button" title="放大">＋</button>
+            <button id="zoom-out" type="button" title="缩小">－</button>
+            <button id="zoom-reset" type="button" title="重置视图">重置</button>
+          </div>
+          <svg id="yunnan-svg" viewBox="0 0 600 520" role="img" aria-label="云南省跨年行程动线图"></svg>
+          <div id="map-tooltip" class="map-tooltip" role="status" aria-live="polite"></div>
+        </div>
+        <footer class="map-footer">
+          <div id="map-legend" class="legend"></div>
+          <div class="scale-bar">
+            <span>N↑</span>
+            <span>·</span>
+            <span class="scale-line" aria-hidden="true"></span>
+            <span>约 200 km</span>
+          </div>
+        </footer>
+      </section>
+
+      <!-- Right Sidebar -->
+      <aside class="sidebar" aria-label="日程详情与速览">
+        <article id="detail-card" class="card detail-card"></article>
+        <section class="card list-card">
+          <div class="list-header">
+            <span>7日行程速览</span>
+            <span class="count">点击切换当天详情</span>
+          </div>
+          <div id="spot-list" class="spot-list"></div>
+        </section>
+      </aside>
+    </main>
+
+    <!-- Bottom Checklist & Budget -->
+    <section class="bottom-2col" aria-label="抢票清单与预算参考">
+      <div class="card tip-card">
+        <h3>
+          <span>📋 出行前抢票与准备清单</span>
+          <span style="display:inline-flex;align-items:center;gap:8px;">
+            <span id="check-progress" style="font-size:12px;color:var(--muted);font-weight:500;">0 / 6</span>
+            <button id="reset-checks" type="button" class="btn btn-square" style="font-size:12px;padding:2px 8px;">重置</button>
+          </span>
+        </h3>
+        <div id="checklist" class="checklist"></div>
+      </div>
+
+      <div id="budget-card" class="card tip-card"></div>
+    </section>
+
+    <!-- Detailed Packing List (Non-Clothing) -->
+    <section class="card packing-card" aria-label="出发前详细打包清单">
+      <div class="packing-header">
+        <div>
+          <h3 style="margin:0;font-size:15px;font-weight:700;">🎒 出发前详细打包清单（除衣物外）</h3>
+          <p style="margin:2px 0 0;font-size:12px;color:var(--muted);">针对 12月底高原强紫外线、极干气候及「高铁去 + 飞机回」安检要求整理，勾选自动保存</p>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <span id="pack-progress" class="badge">已装入 0 / 24</span>
+          <button id="reset-pack" type="button" class="btn btn-square" style="font-size:12px;padding:3px 9px;">清空勾选</button>
+        </div>
+      </div>
+      <div id="pack-filters" class="pills-row" role="tablist" aria-label="打包分类筛选"></div>
+      <div id="packing-grid" class="packing-grid"></div>
+      <div class="safety-note">
+        <div><strong>✈ 返程直飞安检提醒：</strong>不托运时液态护肤/防晒单瓶容器标称容积须 ≤ 100ml；充电宝与相机锂电池必须随身携带（严禁托运）；氧气瓶、自热火锅、打火机严禁上机（氧气瓶到丽江/香格里拉超市现买 ¥15–25/瓶，用完留酒店）。</div>
+        <div style="margin-top:4px;"><strong>💊 高反用药红线：</strong>高原严禁饮酒与乱吃普通安眠药；轻度头痛饭后可服布洛芬或对乙酰氨基酚（勿与复方感冒药叠加），若服药后仍剧烈头痛、呕吐或呼吸困难，请立刻吸氧、迅速下撤低海拔并就医。</div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      const SVG_NS = "http://www.w3.org/2000/svg";
+      const CHECK_STORAGE_KEY = "yn_ny_checklist_v2";
+      const PACK_STORAGE_KEY = "yn_ny_packing_v1";
+
+      const YUNNAN_BORDER = [
+        [98.65, 29.20], [99.15, 29.10], [99.65, 28.65], [100.25, 28.25], [100.75, 27.85],
+        [101.20, 27.30], [101.35, 26.60], [101.85, 26.15], [102.50, 26.40], [103.05, 27.15],
+        [103.55, 28.15], [104.25, 28.65], [104.95, 28.10], [105.20, 27.55], [104.45, 27.05],
+        [104.60, 26.30], [104.55, 25.45], [104.70, 24.80], [105.35, 24.25], [106.15, 23.80],
+        [105.65, 23.15], [104.80, 22.85], [104.10, 22.70], [103.85, 22.50], [102.95, 22.55],
+        [102.25, 22.40], [101.80, 22.35], [101.70, 21.65], [101.55, 21.15], [100.70, 21.35],
+        [100.05, 21.55], [99.45, 22.15], [98.95, 23.05], [98.85, 23.85], [98.20, 23.90],
+        [97.55, 24.05], [97.80, 24.80], [98.20, 25.45], [98.65, 26.05], [98.75, 26.95],
+        [98.20, 27.75], [98.40, 28.45]
+      ];
+
+      const RIVERS = [
+        { name: "金沙江", pts: [[99.0, 28.6], [99.6, 27.3], [100.0, 26.8], [100.6, 26.4], [101.8, 26.0], [103.0, 26.9]] },
+        { name: "澜沧江", pts: [[98.9, 28.7], [99.1, 26.8], [99.3, 25.2], [100.2, 23.5], [100.8, 22.0], [101.1, 21.4]] },
+        { name: "怒江", pts: [[98.5, 28.7], [98.8, 27.0], [98.8, 25.5], [98.9, 24.2], [98.6, 23.2]] }
+      ];
+
+      const LAKES = [
+        { name: "洱海", lon: 100.18, lat: 25.78, rx: 4.5, ry: 11, rot: -10 },
+        { name: "滇池", lon: 102.68, lat: 24.85, rx: 5.5, ry: 9.5, rot: 8 },
+        { name: "泸沽湖", lon: 100.78, lat: 27.72, rx: 5.5, ry: 4, rot: -15 },
+        { name: "抚仙湖", lon: 102.90, lat: 24.50, rx: 3.5, ry: 8.5, rot: 12 }
+      ];
+
+      const PEAKS = [
+        { name: "卡瓦格博", lon: 98.68, lat: 28.43 },
+        { name: "玉龙雪山", lon: 100.18, lat: 27.10 }
+      ];
+
+      const NEIGHBORS = [
+        { name: "西藏", lon: 97.9, lat: 28.95 },
+        { name: "广西", lon: 105.85, lat: 24.75 },
+        { name: "缅甸", lon: 97.25, lat: 22.85 },
+        { name: "老挝", lon: 101.8, lat: 20.95 },
+        { name: "越南", lon: 104.55, lat: 22.10 }
+      ];
+
+      const PORTALS = {
+        guiyang: { name: "出发：贵阳", sub: "12/28 高铁", lon: 105.65, lat: 26.75 },
+        chengdu: { name: "返程：成都", sub: "1/3晚 ✈直飞", lon: 103.25, lat: 29.05 }
+      };
+
+      const CITIES = {
+        kunming: { id: "kunming", name: "昆明", lon: 102.71, lat: 25.04, altitude: "1890m", offset: [12, -4, "start"] },
+        dali: { id: "dali", name: "大理", lon: 100.23, lat: 25.60, altitude: "1970m", offset: [12, 4, "start"] },
+        lijiang: { id: "lijiang", name: "丽江", lon: 100.23, lat: 26.87, altitude: "2400m", offset: [12, 4, "start"] },
+        shangrila: { id: "shangrila", name: "香格里拉", lon: 99.71, lat: 27.83, altitude: "3300m", offset: [-12, 4, "end"] }
+      };
+
+      // Subtle geographic reference dots for orientation
+      const REF_LANDMARKS = [
+        { name: "梅里雪山", lon: 98.80, lat: 28.45, offset: [8, -2, "start"] },
+        { name: "泸沽湖", lon: 100.78, lat: 27.70, offset: [8, 4, "start"] },
+        { name: "腾冲", lon: 98.49, lat: 25.02, offset: [-8, 3, "end"] },
+        { name: "西双版纳", lon: 100.80, lat: 22.01, offset: [8, 4, "start"] }
+      ];
+
+      const PLANS = {
+        planA: {
+          id: "planA",
+          shortName: "方案 A",
+          badge: "经典直达",
+          title: "方案 A · 滇西北雪山洱海线",
+          subtitle: "贵阳高铁直达大理 → 丽江跨年 → 香格里拉 → 丽江直飞成都",
+          tags: ["不留昆明", "节奏直给", "含香格里拉"],
+          color: "var(--r-nw)",
+          cities: ["dali", "lijiang", "shangrila"],
+          cityLabels: { dali: "D1·D2", lijiang: "D3·D4·D7", shangrila: "D5·D6" },
+          legs: [
+            { from: "guiyang", to: "dali", type: "portal-in", curve: -0.14 },
+            { from: "dali", to: "lijiang", type: "rail", curve: -0.16 },
+            { from: "lijiang", to: "shangrila", type: "rail", curve: -0.18 },
+            { from: "shangrila", to: "lijiang", type: "rail", curve: 0.16 },
+            { from: "lijiang", to: "chengdu", type: "portal-out", curve: -0.14 }
+          ],
+          overviewDesc: "12月底–1月初是滇西北旱季晴天率最高的时段，看苍山洱海红嘴鸥与玉龙雪山日照金山几乎不扑空；元旦后半段去香格里拉转经筒看雪山寺庙，周六晚提前回丽江，周日直飞成都稳稳回家。",
+          budget: {
+            total: "¥8,000 – ¥11,000 / 两人",
+            traffic: "¥2,800 – 3,800",
+            hotel: "¥2,600 – 3,800",
+            other: "¥2,600 – 3,400",
+            packing: "白天晒太阳约 14°C 可穿好看毛衣/大衣拍照，早晚 0–5°C 需羽绒服/防风冲锋衣；香格里拉夜间零下备围巾手套，高原强紫外线与干燥，防晒霜、墨镜、润唇膏必带。"
+          },
+          days: [
+            {
+              day: "D1",
+              date: "12/28",
+              weekday: "周一",
+              title: "贵阳出发 · 初见苍山洱海",
+              cityId: "dali",
+              cityName: "大理",
+              legIndices: [0],
+              transit: "🚄 高铁 贵阳北 → 大理（约4.5–5h，或昆明南同站换乘）",
+              morning: "早上从贵阳北乘高铁一路向西，中午抵达“风花雪月”大理。",
+              afternoon: "入住大理古城或才村，前往龙龛码头漫步，看冬季红水杉与成群红嘴鸥。",
+              evening: "逛大理古城人民路、洋人街，打卡地道白族酸辣鱼或野生菌火锅。",
+              hotel: "大理古城南门附近 或 才村/龙龛一线民宿",
+              food: "白族酸辣鱼、野生菌火锅、烤饵块",
+              tip: "12月底大理晴天率高，海鸥上午和傍晚最活跃，可带少许面包拍照。"
+            },
+            {
+              day: "D2",
+              date: "12/29",
+              weekday: "周二",
+              title: "环洱海浪漫骑行 · 双廊日落",
+              cityId: "dali",
+              cityName: "大理",
+              legIndices: [],
+              transit: "🚲 西岸生态廊道骑行 + 🚗 租车/包车沿东岸至双廊",
+              morning: "西岸生态廊道骑行（龙龛→磻溪S弯），再到喜洲古镇打卡转角楼、吃刚出炉的破酥粑粑。",
+              afternoon: "乘车沿洱海东线前往双廊，入住一线海景房（周二非周末房价比元旦低很多）。",
+              evening: "在双廊海边咖啡馆牵手看苍山日落与晚霞，品尝烤乳扇与白族土八碗。",
+              hotel: "双廊古镇一线海景房（提前选带露台/落地窗房型）",
+              food: "喜洲破酥粑粑、烤乳扇、木瓜酸辣鱼",
+              tip: "洱海紫外线很强，骑行务必涂防晒戴墨镜；下午海风渐凉带件外衣。"
+            },
+            {
+              day: "D3",
+              date: "12/30",
+              weekday: "周三",
+              title: "东岸海景大片 · 动车赴丽江",
+              cityId: "lijiang",
+              cityName: "丽江",
+              legIndices: [1],
+              transit: "🚄 动车 大理 → 丽江（约1.5h）",
+              morning: "双廊睡到自然醒，顺路打卡文笔村彩虹公路或理想邦，拍一组海天一色情侣照。",
+              afternoon: "乘动车约1.5小时抵达丽江，入住安静且推窗见雪山的白沙或束河古镇。",
+              evening: "在白沙古镇喝雪山咖啡，晚餐吃热气腾腾的纳西腊排骨火锅与鸡豆凉粉。",
+              hotel: "白沙古镇 或 束河古镇（比大研古城更清静浪漫）",
+              food: "纳西腊排骨火锅、鸡豆凉粉、雪山手冲咖啡",
+              tip: "次日要上玉龙雪山，今晚务必检查大索道门票、羽绒服和氧气瓶是否备齐。"
+            },
+            {
+              day: "D4",
+              date: "12/31",
+              weekday: "周四",
+              special: "跨年夜",
+              title: "玉龙雪山日照金山 · 古城跨年",
+              cityId: "lijiang",
+              cityName: "丽江",
+              legIndices: [],
+              transit: "🚐 景区包车 / 雪山专线直达甘海子",
+              morning: "早起守候玉龙雪山日照金山（12月底晴天概率极高！），乘冰川公园大索道登顶 4680m。",
+              afternoon: "下山后漫步蓝月谷，晴天阳光下的蒂芙尼蓝湖水非常适合拍情侣合影。",
+              evening: "回到丽江古城/束河吃跨年大餐，找一家喜欢的民谣火塘清吧，一起倒数迎接 2027！",
+              hotel: "丽江古城 / 束河古镇（建议连住两晚不折腾行李）",
+              food: "黑山羊火锅、纳西烤鱼、水性杨花汤",
+              tip: "大索道海拔高注意防寒和慢走吸氧；跨年夜古城较热闹，注意提前订好晚餐位子。"
+            },
+            {
+              day: "D5",
+              date: "1/1",
+              weekday: "周五",
+              special: "元旦",
+              title: "新年赴香格里拉 · 独克宗转经",
+              cityId: "shangrila",
+              cityName: "香格里拉",
+              legIndices: [2],
+              transit: "🚄 动车 丽江 → 香格里拉（约1.5h）",
+              morning: "新年第一天乘动车穿越金沙江峡谷前往香格里拉，沿途看雪山草甸风光。",
+              afternoon: "入住独克宗古城（务必选带地暖+弥散供氧的酒店），喝酥油茶慢休整适应 3300m 海拔。",
+              evening: "傍晚携手登龟山公园，一起推动世界最大转经筒祈福，晚餐吃牦牛肉暖锅。",
+              hotel: "独克宗古城（强烈建议预订“地暖 + 弥散供氧”房型）",
+              food: "牦牛肉火锅、酥油茶、青稞饼、藏香猪",
+              tip: "初上 3300m 高原首晚不要洗头洗澡、避免饮酒与快跑，保暖第一。"
+            },
+            {
+              day: "D6",
+              date: "1/2",
+              weekday: "周六",
+              title: "松赞林寺晨光 · 纳帕海环湖返丽",
+              cityId: "shangrila",
+              endCityId: "lijiang",
+              cityName: "香格里拉 → 丽江",
+              legIndices: [3],
+              transit: "🚗 市区/环湖包车 + 🚄 傍晚动车 香格里拉 → 丽江（约1.5h）",
+              morning: "上午逛“小布达拉宫”松赞林寺，上午顺光金顶熠熠生辉，可拍藏服情侣照。",
+              afternoon: "二选一：去纳帕海依拉草原环湖看冬日黑颈鹤（轻松），或去普达措看雪景森林；傍晚动车回丽江。",
+              evening: "抵达丽江市区或古城住下，提前整理好伴手礼与行李，确保次日赶机无忧。",
+              hotel: "丽江古城口 或 机场沿线舒适酒店",
+              food: "松茸炖鸡、烤牦牛肉串、丽江粑粑",
+              tip: "周六傍晚提前回丽江住宿，能彻底避免周日跨城交通延误误机的风险。"
+            },
+            {
+              day: "D7",
+              date: "1/3",
+              weekday: "周日",
+              title: "忠义市场扫货 · 直飞返回成都",
+              cityId: "lijiang",
+              cityName: "丽江 → 成都",
+              legIndices: [4],
+              transit: "✈ 直飞 丽江三义机场 → 成都天府/双流（约1.5h，建议15:00–19:00航班）",
+              morning: "睡到自然醒，去丽江忠义市场买现烤鲜花饼、车厘子/草莓与干菌菇伴手礼。",
+              afternoon: "提前约好送机前往丽江三义机场，乘下午直飞航班返回成都。",
+              evening: "晚上稳稳落地成都，结束浪漫的 7天6晚 云南跨年之旅。",
+              hotel: "回到成都温馨的家",
+              food: "忠义市场鲜水果、现烤玫瑰鲜花饼、米线",
+              tip: "1月3日为元旦返程高峰，请提前 2 小时到达机场，鲜花饼建议手提上机。"
+            }
+          ]
+        },
+
+        planB: {
+          id: "planB",
+          shortName: "方案 B",
+          badge: "零高反推荐",
+          title: "方案 B · 昆大丽轻松慢游版",
+          subtitle: "贵阳 → 昆明(1晚喂鸥/花市) → 大理(2晚) → 丽江(3晚跨年) → 直飞成都",
+          tags: ["零高反", "不挨冻", "丽江连住3晚"],
+          color: "var(--r-s)",
+          cities: ["kunming", "dali", "lijiang"],
+          cityLabels: { kunming: "D1", dali: "D2·D3", lijiang: "D4–D7" },
+          legs: [
+            { from: "guiyang", to: "kunming", type: "portal-in", curve: -0.14 },
+            { from: "kunming", to: "dali", type: "rail", curve: 0.14 },
+            { from: "dali", to: "lijiang", type: "rail", curve: -0.16 },
+            { from: "lijiang", to: "chengdu", type: "portal-out", curve: -0.14 }
+          ],
+          overviewDesc: "最适合怕冷、不想折腾换酒店或担心香格里拉高反的情侣：集齐昆明红嘴鸥+斗南花市、苍山洱海、玉龙雪山三大冬季精华；D4–D6 丽江连住3晚不搬行李，全程海拔不超2400米，节奏松弛又惬意。",
+          budget: {
+            total: "¥7,600 – ¥10,200 / 两人",
+            traffic: "¥2,500 – 3,400",
+            hotel: "¥2,600 – 3,800",
+            other: "¥2,500 – 3,000",
+            packing: "全程最高住宿仅丽江 2400m 基本无高反；白天晒太阳 14–16°C 穿毛衣/大衣拍照极出片，早晚 3–6°C 配羽绒服或冲锋衣，备防晒霜、墨镜、润唇膏即可。"
+          },
+          days: [
+            {
+              day: "D1",
+              date: "12/28",
+              weekday: "周一",
+              title: "贵阳抵春城 · 海埂喂鸥逛花市",
+              cityId: "kunming",
+              cityName: "昆明",
+              legIndices: [0],
+              transit: "🚄 高铁 贵阳北 → 昆明南（约2h）",
+              morning: "早上从贵阳北出发，仅 2 小时即可轻松抵达春城昆明。",
+              afternoon: "前往滇池海埂大坝喂西伯利亚红嘴鸥，再去翠湖公园与黄公东街拍照喝咖啡。",
+              evening: "晚上打卡斗南花市实现鲜花自由，吃正宗过桥米线、汽锅鸡或野生菌火锅。",
+              hotel: "昆明翠湖 / 南屏街附近地铁口酒店",
+              food: "过桥米线、汽锅鸡、官渡粑粑、野生菌火锅",
+              tip: "昆明冬季白天暖洋洋，斗南花市晚上 20:30 后鲜花交易最热闹。"
+            },
+            {
+              day: "D2",
+              date: "12/29",
+              weekday: "周二",
+              title: "动车赴大理 · 西岸廊道追海鸥",
+              cityId: "dali",
+              cityName: "大理",
+              legIndices: [1],
+              transit: "🚄 动车 昆明 → 大理（约2h）",
+              morning: "上午乘动车约 2 小时抵达大理，入住大理古城或才村/龙龛附近。",
+              afternoon: "租电瓶车或自行车骑行洱海西岸生态廊道（龙龛红水杉 → 磻溪网红S弯）。",
+              evening: "晚上漫步大理古城人民路，吃地道白族酸辣鱼与现烤乳扇/烤饵块。",
+              hotel: "大理古城南门附近 或 才村/龙龛一线民宿",
+              food: "白族酸辣鱼、烤饵块、雕梅小排",
+              tip: "洱海西岸生态廊道禁止机动车进入，骑行吹风非常安全惬意。"
+            },
+            {
+              day: "D3",
+              date: "12/30",
+              weekday: "周三",
+              title: "喜洲稻田咖啡 · 双廊一线海景",
+              cityId: "dali",
+              cityName: "大理",
+              legIndices: [],
+              transit: "🚗 环洱海租车 / 包车（西线→东线）",
+              morning: "上午逛喜洲古镇打卡转角楼、在田园边喝咖啡，吃刚出炉的喜洲破酥粑粑。",
+              afternoon: "乘车沿洱海东线前往双廊古镇，入住一线海景房（周三工作日性价比高）。",
+              evening: "在双廊海边露台牵手看苍山日落与粉色晚霞，吃一顿白族土八碗。",
+              hotel: "双廊古镇一线海景房（推窗即洱海）",
+              food: "喜洲破酥粑粑、烤乳扇、木瓜酸辣鱼",
+              tip: "建议选带露台或浴缸的海景房，第二天睡到自然醒看海超幸福。"
+            },
+            {
+              day: "D4",
+              date: "12/31",
+              weekday: "周四",
+              special: "跨年夜",
+              title: "海景大片 · 丽江古城浪漫跨年",
+              cityId: "lijiang",
+              cityName: "丽江",
+              legIndices: [2],
+              transit: "🚄 动车 大理 → 丽江（约1.5h）",
+              morning: "双廊睡到自然醒，顺路打卡文笔村彩虹公路或理想邦拍情侣海景照。",
+              afternoon: "乘动车约 1.5h 赴丽江，入住束河或白沙古镇（连住 3 晚不用反复收拾行李）。",
+              evening: "逛丽江古城/束河吃跨年大餐，找一家温暖的民谣火塘清吧共同倒数迎 2027！",
+              hotel: "束河古镇 或 白沙古镇（连住3晚：12/31–1/2）",
+              food: "纳西腊排骨火锅、黑山羊火锅、鸡豆凉粉",
+              tip: "连住 3 晚非常省心；跨年夜古城人多，记得提前预约心仪餐厅。"
+            },
+            {
+              day: "D5",
+              date: "1/1",
+              weekday: "周五",
+              special: "元旦",
+              title: "新年玉龙雪山 · 蓝月谷蒂芙尼蓝",
+              cityId: "lijiang",
+              cityName: "丽江",
+              legIndices: [],
+              transit: "🚐 景区包车 / 雪山专线直达甘海子",
+              morning: "新年第一天早起看玉龙雪山日照金山，随后乘冰川公园大索道登顶 4680m。",
+              afternoon: "下山游览晴天绝美的蓝月谷，沿木栈道牵手拍照后轻松返回古镇。",
+              evening: "晚上不用赶路，在束河古镇吃热气腾腾的纳西烤鱼和土鸡火锅好好休息。",
+              hotel: "束河古镇 或 白沙古镇（续住）",
+              food: "纳西烤鱼、丽江土鸡火锅、水性杨花汤",
+              tip: "提前抢冰川公园大索道票；在山顶慢走注意保暖和补充氧气。"
+            },
+            {
+              day: "D6",
+              date: "1/2",
+              weekday: "周六",
+              title: "白沙雪山咖啡 · 古镇慢享时光",
+              cityId: "lijiang",
+              cityName: "丽江",
+              legIndices: [],
+              transit: "🚕 丽江古镇周边打车 / 骑行",
+              morning: "睡到自然醒，去白沙古镇二楼露台喝一杯正对玉龙雪山的雪山手冲咖啡。",
+              afternoon: "悠闲二选一：清溪水库/黑龙潭公园拍雪山倒影，或去文海村草甸下午茶发呆。",
+              evening: "逛大研古城狮子山夜景，买好玫瑰鲜花饼伴手礼，轻松度过倒数第二晚。",
+              hotel: "束河古镇 或 白沙古镇（续住）",
+              food: "雪山手冲咖啡、黑山羊火锅、包浆豆腐",
+              tip: "这一天不排满景点，专门留给情侣放空、喝咖啡和拍美照。"
+            },
+            {
+              day: "D7",
+              date: "1/3",
+              weekday: "周日",
+              title: "忠义市场早市 · 直飞返回成都",
+              cityId: "lijiang",
+              cityName: "丽江 → 成都",
+              legIndices: [3],
+              transit: "✈ 直飞 丽江三义机场 → 成都天府/双流（约1.5h，建议15:00–19:00航班）",
+              morning: "去丽江忠义市场吃地道早点，买现烤鲜花饼、草莓/车厘子与菌菇礼盒。",
+              afternoon: "提前约车前往丽江三义机场，乘下午直飞航班返回成都。",
+              evening: "晚上稳稳落地成都，元气满满结束 7天6晚 云南跨年之旅。",
+              hotel: "回到成都温馨的家",
+              food: "忠义市场鲜水果、现烤鲜花饼、鸡豆凉粉",
+              tip: "元旦返程客流大，提前 2 小时到机场值机最稳妥。"
+            }
+          ]
+        },
+
+        planC: {
+          id: "planC",
+          shortName: "方案 C",
+          badge: "四城全打卡",
+          title: "方案 C · 昆明半日+滇西北全览版",
+          subtitle: "贵阳早班高铁 → 昆明半日顺路(喂鸥/花市) → 傍晚住大理 → 丽江 → 香格里拉 → 直飞成都",
+          tags: ["D1顺路逛昆明", "保留香格里拉", "不多占房晚"],
+          color: "var(--r-se)",
+          cities: ["kunming", "dali", "lijiang", "shangrila"],
+          cityLabels: { kunming: "D1半日", dali: "D1晚·D2", lijiang: "D3·D4·D7", shangrila: "D5·D6" },
+          legs: [
+            { from: "guiyang", to: "kunming", type: "portal-in", curve: -0.14 },
+            { from: "kunming", to: "dali", type: "rail", curve: 0.14 },
+            { from: "dali", to: "lijiang", type: "rail", curve: -0.16 },
+            { from: "lijiang", to: "shangrila", type: "rail", curve: -0.18 },
+            { from: "shangrila", to: "lijiang", type: "rail", curve: 0.16 },
+            { from: "lijiang", to: "chengdu", type: "portal-out", curve: -0.14 }
+          ],
+          overviewDesc: "既不想错过昆明的红嘴鸥和斗南花市，又想保留香格里拉雪山藏地风光的“鱼与熊掌兼得”方案：D1 坐早班高铁 10 点到昆明南站寄存行李轻装玩 6 小时，傍晚再动车去大理入住，四城全打卡且后续 6 天节奏完全不缩水！",
+          budget: {
+            total: "¥8,200 – ¥11,200 / 两人",
+            traffic: "¥2,900 – 3,900",
+            hotel: "¥2,600 – 3,800",
+            other: "¥2,700 – 3,500",
+            packing: "D1 昆明白天约 15°C 轻装游玩；大理丽江早晚 0–5°C、香格里拉夜间零下，需羽绒服/冲锋衣+毛衣内搭+围巾手套；D1 行李务必寄存在昆明南站，轻装逛海埂大坝与花市。"
+          },
+          days: [
+            {
+              day: "D1",
+              date: "12/28",
+              weekday: "周一",
+              title: "昆明半日顺路游 · 傍晚抵大理",
+              cityId: "kunming",
+              endCityId: "dali",
+              cityName: "昆明(半日) → 大理",
+              legIndices: [0, 1],
+              transit: "🚄 08:00 贵阳北→10:15 昆明南（约2h） + 🚄 18:00 昆明南→20:00 大理（约2h）",
+              morning: "乘早班高铁约 10:15 抵昆明南站，站内寄存大件行李后打车/地铁去滇池海埂大坝喂红嘴鸥。",
+              afternoon: "顺路逛距昆明南站仅 15 分钟车程的斗南花市买鲜花，吃一碗过桥米线；17:30 回站取行李乘动车赴大理。",
+              evening: "约 20:00 抵达大理入住古城或才村，吃烤饵块、米线或野生菌宵夜，早点休息。",
+              hotel: "大理古城南门附近 或 才村民宿",
+              food: "昆明过桥米线、大理烤饵块、白族砂锅",
+              tip: "斗南花市离昆明南站很近，把“海埂大坝→斗南花市→昆明南站”排成顺时针极顺路，绝不赶车。"
+            },
+            {
+              day: "D2",
+              date: "12/29",
+              weekday: "周二",
+              title: "环洱海浪漫骑行 · 双廊日落",
+              cityId: "dali",
+              cityName: "大理",
+              legIndices: [],
+              transit: "🚲 西岸生态廊道骑行 + 🚗 租车/包车沿东岸至双廊",
+              morning: "西岸生态廊道骑行（龙龛红水杉→磻溪S弯），再到喜洲古镇打卡转角楼、吃喜洲破酥粑粑。",
+              afternoon: "乘车沿洱海东线前往双廊，入住一线海景房（周二工作日性价比高）。",
+              evening: "在双廊海边咖啡馆牵手看苍山日落与晚霞，品尝烤乳扇与白族酸辣鱼。",
+              hotel: "双廊古镇一线海景房（提前选带露台/落地窗房型）",
+              food: "喜洲破酥粑粑、烤乳扇、白族酸辣鱼",
+              tip: "洱海紫外线很强，骑行务必涂防晒戴墨镜；下午海风渐凉带件外衣。"
+            },
+            {
+              day: "D3",
+              date: "12/30",
+              weekday: "周三",
+              title: "东岸海景大片 · 动车赴丽江",
+              cityId: "lijiang",
+              cityName: "丽江",
+              legIndices: [2],
+              transit: "🚄 动车 大理 → 丽江（约1.5h）",
+              morning: "双廊睡到自然醒，顺路打卡文笔村彩虹公路或理想邦，拍一组海天一色情侣照。",
+              afternoon: "乘动车约1.5小时抵达丽江，入住安静且推窗见雪山的白沙或束河古镇。",
+              evening: "在白沙古镇喝雪山咖啡，晚餐吃热气腾腾的纳西腊排骨火锅与鸡豆凉粉。",
+              hotel: "白沙古镇 或 束河古镇（比大研古城更清静浪漫）",
+              food: "纳西腊排骨火锅、鸡豆凉粉、雪山手冲咖啡",
+              tip: "次日要上玉龙雪山，今晚务必检查大索道门票、羽绒服和氧气瓶是否备齐。"
+            },
+            {
+              day: "D4",
+              date: "12/31",
+              weekday: "周四",
+              special: "跨年夜",
+              title: "玉龙雪山日照金山 · 古城跨年",
+              cityId: "lijiang",
+              cityName: "丽江",
+              legIndices: [],
+              transit: "🚐 景区包车 / 雪山专线直达甘海子",
+              morning: "早起守候玉龙雪山日照金山，乘冰川公园大索道登顶 4680m。",
+              afternoon: "下山后漫步蓝月谷，晴天阳光下的蒂芙尼蓝湖水非常适合拍情侣合影。",
+              evening: "回到丽江古城/束河吃跨年大餐，找一家喜欢的民谣火塘清吧，一起倒数迎接 2027！",
+              hotel: "丽江古城 / 束河古镇（建议连住两晚不折腾行李）",
+              food: "黑山羊火锅、纳西烤鱼、水性杨花汤",
+              tip: "大索道海拔高注意防寒和慢走吸氧；跨年夜古城较热闹，注意提前订好晚餐位子。"
+            },
+            {
+              day: "D5",
+              date: "1/1",
+              weekday: "周五",
+              special: "元旦",
+              title: "新年赴香格里拉 · 独克宗转经",
+              cityId: "shangrila",
+              cityName: "香格里拉",
+              legIndices: [3],
+              transit: "🚄 动车 丽江 → 香格里拉（约1.5h）",
+              morning: "新年第一天乘动车穿越金沙江峡谷前往香格里拉，沿途看雪山草甸风光。",
+              afternoon: "入住独克宗古城（务必选带地暖+弥散供氧的酒店），喝酥油茶慢休整适应 3300m 海拔。",
+              evening: "傍晚携手登龟山公园，一起推动世界最大转经筒祈福，晚餐吃牦牛肉暖锅。",
+              hotel: "独克宗古城（强烈建议预订“地暖 + 弥散供氧”房型）",
+              food: "牦牛肉火锅、酥油茶、青稞饼、藏香猪",
+              tip: "初上 3300m 高原首晚不要洗头洗澡、避免饮酒与快跑，保暖第一。"
+            },
+            {
+              day: "D6",
+              date: "1/2",
+              weekday: "周六",
+              title: "松赞林寺晨光 · 纳帕海环湖返丽",
+              cityId: "shangrila",
+              endCityId: "lijiang",
+              cityName: "香格里拉 → 丽江",
+              legIndices: [4],
+              transit: "🚗 市区/环湖包车 + 🚄 傍晚动车 香格里拉 → 丽江（约1.5h）",
+              morning: "上午逛“小布达拉宫”松赞林寺，上午顺光金顶熠熠生辉，可拍藏服情侣照。",
+              afternoon: "二选一：去纳帕海依拉草原环湖看冬日黑颈鹤（轻松），或去普达措看雪景森林；傍晚动车回丽江。",
+              evening: "抵达丽江市区或古城住下，提前整理好伴手礼与行李，确保次日赶机无忧。",
+              hotel: "丽江古城口 或 机场沿线舒适酒店",
+              food: "松茸炖鸡、烤牦牛肉串、丽江粑粑",
+              tip: "周六傍晚提前回丽江住宿，能彻底避免周日跨城交通延误误机的风险。"
+            },
+            {
+              day: "D7",
+              date: "1/3",
+              weekday: "周日",
+              title: "忠义市场扫货 · 直飞返回成都",
+              cityId: "lijiang",
+              cityName: "丽江 → 成都",
+              legIndices: [5],
+              transit: "✈ 直飞 丽江三义机场 → 成都天府/双流（约1.5h，建议15:00–19:00航班）",
+              morning: "睡到自然醒，去丽江忠义市场买现烤鲜花饼、车厘子/草莓与干菌菇伴手礼。",
+              afternoon: "提前约好送机前往丽江三义机场，乘下午直飞航班返回成都。",
+              evening: "晚上稳稳落地成都，圆满完成 昆明+大理+丽江+香格里拉 四城跨年之旅！",
+              hotel: "回到成都温馨的家",
+              food: "忠义市场鲜水果、现烤玫瑰鲜花饼、米线",
+              tip: "1月3日为元旦返程高峰，请提前 2 小时到达机场，鲜花饼建议手提上机。"
+            }
+          ]
+        }
+      };
+
+      const CHECKLIST_ITEMS = [
+        { id: "c1", text: "12月14日（提前15天）开抢 12/28 贵阳北 → 大理 / 昆明南 高铁票" },
+        { id: "c2", text: "尽快锁定 1/3 下午 丽江三义 → 成都 返程直飞机票（元旦返程高峰）" },
+        { id: "c3", text: "优先预订 12/31 跨年夜 & 1/1 元旦核心住宿（束河连住 / 供氧地暖房）" },
+        { id: "c4", text: "提前预约玉龙雪山冰川公园大索道票，并备好便携氧气瓶" },
+        { id: "c5", text: "确认环洱海租车/包车（方案C额外确认昆明南站行李寄存点）" },
+        { id: "c6", text: "打包必带：身份证、羽绒服+毛衣内搭、防晒霜、墨镜、润唇膏、保湿面膜" }
+      ];
+
+      const PACKING_GROUPS = [
+        {
+          id: "docs",
+          title: "🪪 证件与票务",
+          items: [
+            { id: "p_id", text: "身份证 ×2（高铁、酒店、景区实名核验刚需）" },
+            { id: "p_dl", text: "驾驶证（若环洱海自驾/租车，有证的都带）" },
+            { id: "p_disc", text: "优惠证件（学生证/教师资格证等，部分景区减免）" },
+            { id: "p_cash", text: "少量现金（¥100–200 零钱，转经祈福/小摊备用）" }
+          ]
+        },
+        {
+          id: "skincare",
+          title: "☀️ 高原防晒与保湿",
+          items: [
+            { id: "p_sun", text: "高倍防晒霜 SPF50+ PA++++（建议再备防晒棒）" },
+            { id: "p_glass", text: "墨镜 ×2（雪山防刺眼 + 洱海晴天护眼 + 拍照）" },
+            { id: "p_lip", text: "润唇膏 ×2（人手一支随身装兜，防高原干裂）" },
+            { id: "p_moist", text: "保湿面霜 + 补水面膜 + 护手霜 + 身体乳" },
+            { id: "p_nose", text: "生理盐水鼻腔喷雾（或棉签+红霉素软膏防鼻干出血）" }
+          ]
+        },
+        {
+          id: "meds",
+          title: "💊 高反与应急药品",
+          items: [
+            { id: "p_pain", text: "布洛芬 / 对乙酰氨基酚（饭后缓轻度头痛，胃弱选后者）" },
+            { id: "p_gluc", text: "葡萄糖口服液 + 巧克力/士力架（雪山快速补能）" },
+            { id: "p_stom", text: "肠胃药（蒙脱石散/健胃消食片，应对菌子/火锅）" },
+            { id: "p_cold", text: "感冒冲剂 / 维C泡腾片（防着凉诱发高反，勿叠加吃）" },
+            { id: "p_aid", text: "晕车药/晕车贴 + 创可贴 + 碘伏棉签（氧气当地现买）" }
+          ]
+        },
+        {
+          id: "tech",
+          title: "📷 数码与情侣拍照",
+          items: [
+            { id: "p_pb", text: "充电宝（≤20000mAh 且 3C 标识清晰，严禁托运）" },
+            { id: "p_chg", text: "多口氮化镓快充头 + 数据线（解决床头插座不够）" },
+            { id: "p_tripod", text: "轻便蓝牙自拍杆 / 桌面三脚架（情侣跨年合影神器）" },
+            { id: "p_cam", text: "相机 + 备用电池 + 内存卡（低温掉电快，电池贴身放）" },
+            { id: "p_ear", text: "蓝牙耳机（4–5h 高铁和返程飞机一起追剧听歌）" }
+          ]
+        },
+        {
+          id: "comfort",
+          title: "🧳 旅途舒适好物",
+          items: [
+            { id: "p_cup", text: "保温杯（高原随时喝热水，缓解干冷与轻微高反）" },
+            { id: "p_warm", text: "暖宝宝贴（贴后背脚底，也能贴手机背面防低温关机）" },
+            { id: "p_bag", text: "随身轻便双肩包（上雪山/环湖装水、氧气与外套）" },
+            { id: "p_sleep", text: "一次性洗脸巾 + 隔音耳塞 + 蒸汽眼罩（跨年夜防吵）" },
+            { id: "p_tote", text: "折叠购物袋（斗南花市、忠义市场买水果鲜花饼）" }
+          ]
+        }
+      ];
+
+      let activePlanId = "planA";
+      let activeDayIdx = -1; // -1: 全程总览, 0..6: D1..D7
+      let activePackCat = "all";
+      let isDark = false;
+
+      let zoom = 1;
+      let panX = 0;
+      let panY = 0;
+      let isDragging = false;
+      let dragStart = { x: 0, y: 0, panX: 0, panY: 0 };
+
+      let checklistState = {};
+      try {
+        checklistState = JSON.parse(localStorage.getItem(CHECK_STORAGE_KEY) || "{}");
+      } catch (e) {
+        checklistState = {};
+      }
+
+      let packingState = {};
+      try {
+        packingState = JSON.parse(localStorage.getItem(PACK_STORAGE_KEY) || "{}");
+      } catch (e) {
+        packingState = {};
+      }
+
+      function saveChecklist() {
+        try {
+          localStorage.setItem(CHECK_STORAGE_KEY, JSON.stringify(checklistState));
+        } catch (e) {}
+      }
+
+      function savePacking() {
+        try {
+          localStorage.setItem(PACK_STORAGE_KEY, JSON.stringify(packingState));
+        } catch (e) {}
+      }
+
+      function proj(lon, lat) {
+        return [
+          +(92 + (lon - 97.5) * 46.8).toFixed(1),
+          +(36 + (29.2 - lat) * 51.6).toFixed(1)
+        ];
+      }
+
+      function el(tag, attrs, text) {
+        const node = document.createElementNS(SVG_NS, tag);
+        if (attrs) {
+          for (const [k, v] of Object.entries(attrs)) {
+            node.setAttribute(k, String(v));
+          }
+        }
+        if (text !== undefined) node.textContent = text;
+        return node;
+      }
+
+      function curvedPath(x1, y1, x2, y2, curve) {
+        const mx = (x1 + x2) / 2;
+        const my = (y1 + y2) / 2;
+        const dx = x2 - x1;
+        const dy = y2 - y1;
+        const cx = mx - dy * curve;
+        const cy = my + dx * curve;
+        return `M${x1},${y1} Q${cx.toFixed(1)},${cy.toFixed(1)} ${x2},${y2}`;
+      }
+
+      function getPointCoords(id) {
+        if (PORTALS[id]) return proj(PORTALS[id].lon, PORTALS[id].lat);
+        const c = CITIES[id];
+        return proj(c.lon, c.lat);
+      }
+
+      function applyViewportTransform() {
+        const vp = document.getElementById("map-viewport");
+        if (!vp) return;
+        const cx = 300;
+        const cy = 260;
+        vp.setAttribute(
+          "transform",
+          `translate(${cx + panX}, ${cy + panY}) scale(${zoom}) translate(${-cx}, ${-cy})`
+        );
+      }
+
+      function showTooltip(title, sub, cx, cy) {
+        const tooltip = document.getElementById("map-tooltip");
+        const svg = document.getElementById("yunnan-svg");
+        const rect = svg.getBoundingClientRect();
+        const svgCx = 300;
+        const svgCy = 260;
+        const tx = (cx - svgCx) * zoom + svgCx + panX;
+        const ty = (cy - svgCy) * zoom + svgCy + panY;
+        tooltip.innerHTML = `<strong>${title}</strong> · ${sub}`;
+        tooltip.style.left = `${(tx / 600) * rect.width}px`;
+        tooltip.style.top = `${(ty / 520) * rect.height}px`;
+        tooltip.classList.add("visible");
+      }
+
+      function hideTooltip() {
+        document.getElementById("map-tooltip").classList.remove("visible");
+      }
+
+      function renderControls() {
+        document.getElementById("theme-toggle").textContent = isDark ? "切换浅色主题" : "切换深色主题";
+
+        const planGrid = document.getElementById("plan-grid");
+        planGrid.innerHTML = "";
+        Object.values(PLANS).forEach((plan) => {
+          const active = plan.id === activePlanId;
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "plan-card" + (active ? " active" : "");
+          btn.innerHTML = `
+            <div class="plan-card-title">
+              <span style="display:inline-flex;align-items:center;gap:7px;">
+                <span class="pill-dot" style="background:${plan.color}"></span>
+                ${plan.title}
+              </span>
+              <span class="badge" style="${active ? `border-color:${plan.color};color:${plan.color}` : ""}">${plan.badge}</span>
+            </div>
+            <div class="plan-card-sub">${plan.subtitle}</div>
+            <div class="plan-tags">
+              ${plan.tags.map((t) => `<span class="plan-tag">${t}</span>`).join("")}
+            </div>
+          `;
+          btn.addEventListener("click", () => {
+            activePlanId = plan.id;
+            activeDayIdx = -1;
+            renderAll();
+          });
+          planGrid.appendChild(btn);
+        });
+
+        const dayPills = document.getElementById("day-pills");
+        dayPills.innerHTML = "";
+        const plan = PLANS[activePlanId];
+
+        const allBtn = document.createElement("button");
+        allBtn.type = "button";
+        allBtn.className = "btn" + (activeDayIdx === -1 ? " active" : "");
+        allBtn.textContent = "全程总览 (D1–D7)";
+        allBtn.addEventListener("click", () => {
+          activeDayIdx = -1;
+          renderAll();
+        });
+        dayPills.appendChild(allBtn);
+
+        plan.days.forEach((d, idx) => {
+          const isActive = activeDayIdx === idx;
+          const isNY = d.special === "跨年夜";
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "btn" + (isNY ? " ny-highlight" : "") + (isActive ? " active" : "");
+          btn.textContent = `${d.day} ${d.date}${isNY ? " 跨年" : d.special ? " 元旦" : ""}`;
+          btn.addEventListener("click", () => {
+            activeDayIdx = idx;
+            renderAll();
+          });
+          dayPills.appendChild(btn);
+        });
+      }
+
+      function renderMap() {
+        const svg = document.getElementById("yunnan-svg");
+        svg.innerHTML = "";
+        const plan = PLANS[activePlanId];
+        const currentDayObj = activeDayIdx >= 0 ? plan.days[activeDayIdx] : null;
+        const activeLegSet = new Set(currentDayObj ? currentDayObj.legIndices : []);
+        const activeCityIds = new Set();
+        if (currentDayObj) {
+          activeCityIds.add(currentDayObj.cityId);
+          if (currentDayObj.endCityId) activeCityIds.add(currentDayObj.endCityId);
+        }
+
+        // Defs
+        const defs = el("defs");
+        const grad = el("linearGradient", { id: "yn-grad", x1: "0%", y1: "0%", x2: "100%", y2: "100%" });
+        grad.appendChild(el("stop", { offset: "0%", "stop-color": "var(--map-fill)" }));
+        grad.appendChild(el("stop", { offset: "100%", "stop-color": "var(--map-fill-2)" }));
+        defs.appendChild(grad);
+
+        const filter = el("filter", { id: "yn-shadow", x: "-10%", y: "-10%", width: "120%", height: "120%" });
+        filter.appendChild(el("feDropShadow", { dx: "0", dy: "3", stdDeviation: "4", "flood-color": "#000000", "flood-opacity": isDark ? "0.45" : "0.08" }));
+        defs.appendChild(filter);
+        svg.appendChild(defs);
+
+        const viewport = el("g", { id: "map-viewport" });
+
+        // Graticule
+        const grat = el("g", { opacity: "0.28" });
+        [100, 102, 104].forEach((lon) => {
+          const [x1, y1] = proj(lon, 29.4);
+          const [x2, y2] = proj(lon, 20.8);
+          grat.appendChild(el("line", { x1, y1, x2, y2, stroke: "var(--border)", "stroke-width": "1", "stroke-dasharray": "4 4" }));
+          grat.appendChild(el("text", { x: x1 + 3, y: y1 + 12, "font-size": "11", fill: "var(--muted)" }, `${lon}°E`));
+        });
+        [22, 24, 26, 28].forEach((lat) => {
+          const [x1, y1] = proj(97.0, lat);
+          const [x2, y2] = proj(106.4, lat);
+          grat.appendChild(el("line", { x1, y1, x2, y2, stroke: "var(--border)", "stroke-width": "1", "stroke-dasharray": "4 4" }));
+          grat.appendChild(el("text", { x: x1 + 4, y: y1 - 4, "font-size": "11", fill: "var(--muted)" }, `${lat}°N`));
+        });
+        viewport.appendChild(grat);
+
+        // Neighbor labels
+        const neighborsGroup = el("g");
+        NEIGHBORS.forEach((n) => {
+          const [x, y] = proj(n.lon, n.lat);
+          neighborsGroup.appendChild(
+            el("text", { x, y, "font-size": "12", "text-anchor": "middle", fill: "var(--muted)", opacity: "0.55" }, n.name)
+          );
+        });
+        viewport.appendChild(neighborsGroup);
+
+        // Yunnan silhouette
+        const borderPts = YUNNAN_BORDER.map(([lon, lat]) => proj(lon, lat).join(",")).join(" ");
+        viewport.appendChild(
+          el("polygon", {
+            points: borderPts,
+            fill: "url(#yn-grad)",
+            stroke: "var(--border)",
+            "stroke-width": "2",
+            "stroke-linejoin": "round",
+            filter: "url(#yn-shadow)"
+          })
+        );
+
+        // Rivers
+        RIVERS.forEach((rv) => {
+          const d = rv.pts.map(([lon, lat], i) => {
+            const [x, y] = proj(lon, lat);
+            return (i === 0 ? "M" : "L") + x + "," + y;
+          }).join(" ");
+          viewport.appendChild(
+            el("path", {
+              d,
+              fill: "none",
+              stroke: "var(--river)",
+              "stroke-width": "1.6",
+              "stroke-dasharray": "4 3",
+              opacity: "0.3",
+              "stroke-linecap": "round"
+            })
+          );
+        });
+
+        // Lakes
+        LAKES.forEach((lk) => {
+          const [cx, cy] = proj(lk.lon, lk.lat);
+          viewport.appendChild(
+            el("ellipse", {
+              cx,
+              cy,
+              rx: lk.rx,
+              ry: lk.ry,
+              transform: `rotate(${lk.rot} ${cx} ${cy})`,
+              fill: "var(--river)",
+              opacity: "0.34"
+            })
+          );
+        });
+
+        // Peaks
+        PEAKS.forEach((pk) => {
+          const [px, py] = proj(pk.lon, pk.lat);
+          viewport.appendChild(
+            el("polygon", {
+              points: `${px},${py - 7} ${px - 6},${py + 4} ${px + 6},${py + 4}`,
+              fill: "var(--surface)",
+              stroke: "var(--muted)",
+              "stroke-width": "1",
+              opacity: "0.6"
+            })
+          );
+        });
+
+        // Subtle geographic reference dots
+        REF_LANDMARKS.forEach((lm) => {
+          const [lx, ly] = proj(lm.lon, lm.lat);
+          const [dx, dy, anchor] = lm.offset;
+          viewport.appendChild(el("circle", { cx: lx, cy: ly, r: "3", fill: "var(--muted)", opacity: "0.3" }));
+          viewport.appendChild(
+            el("text", {
+              x: lx + dx,
+              y: ly + dy,
+              "font-size": "11",
+              "text-anchor": anchor,
+              fill: "var(--muted)",
+              opacity: "0.45"
+            }, lm.name)
+          );
+        });
+
+        // Transit Legs
+        const legsGroup = el("g");
+        plan.legs.forEach((leg, idx) => {
+          const [x1, y1] = getPointCoords(leg.from);
+          const [x2, y2] = getPointCoords(leg.to);
+          const isOverview = activeDayIdx === -1;
+          const isHighlighted = isOverview || activeLegSet.has(idx);
+          const isPortal = leg.type === "portal-in" || leg.type === "portal-out";
+          const color = leg.type === "portal-out" ? "var(--ny)" : plan.color;
+
+          const attrs = {
+            d: curvedPath(x1, y1, x2, y2, leg.curve),
+            fill: "none",
+            stroke: color,
+            "stroke-width": isHighlighted ? (isPortal ? "2.6" : "3.2") : "1.8",
+            "stroke-dasharray": isPortal ? "5 4" : "7 5",
+            opacity: isHighlighted ? "0.95" : "0.18",
+            "stroke-linecap": "round"
+          };
+          if (isHighlighted) attrs.class = "route-flow";
+          legsGroup.appendChild(el("path", attrs));
+        });
+        viewport.appendChild(legsGroup);
+
+        // Portal Badges (Guiyang & Chengdu)
+        Object.entries(PORTALS).forEach(([pid, p]) => {
+          const [px, py] = proj(p.lon, p.lat);
+          const isOut = pid === "chengdu";
+          const color = isOut ? "var(--ny)" : plan.color;
+          const g = el("g");
+          const w = 112;
+          const h = 34;
+
+          g.appendChild(
+            el("rect", {
+              x: px - w / 2,
+              y: py - h / 2,
+              width: w,
+              height: h,
+              rx: "17",
+              fill: "var(--surface)",
+              stroke: color,
+              "stroke-width": "1.8"
+            })
+          );
+          g.appendChild(
+            el("text", { x: px, y: py - 1, "font-size": "12", "font-weight": "700", "text-anchor": "middle", fill: color }, p.name)
+          );
+          g.appendChild(
+            el("text", { x: px, y: py + 12, "font-size": "11", "text-anchor": "middle", fill: "var(--muted)" }, p.sub)
+          );
+          viewport.appendChild(g);
+        });
+
+        // 4 Itinerary Cities
+        const orderedCities = Object.values(CITIES).sort((a, b) => {
+          const aScore = activeCityIds.has(a.id) ? 2 : plan.cities.includes(a.id) ? 1 : 0;
+          const bScore = activeCityIds.has(b.id) ? 2 : plan.cities.includes(b.id) ? 1 : 0;
+          return aScore - bScore;
+        });
+
+        orderedCities.forEach((city) => {
+          const [cx, cy] = proj(city.lon, city.lat);
+          const inPlan = plan.cities.includes(city.id);
+          const isSelected = activeCityIds.has(city.id);
+          const pinColor = inPlan ? plan.color : "var(--muted)";
+          const dayBadge = plan.cityLabels[city.id];
+
+          const g = el("g", {
+            role: inPlan ? "button" : "presentation",
+            tabindex: inPlan ? "0" : "-1",
+            "aria-label": inPlan ? `${city.name} (${dayBadge})` : city.name,
+            style: `cursor:${inPlan ? "pointer" : "default"}; opacity:${inPlan ? 1 : 0.35}; transition:opacity 0.15s ease;`
+          });
+
+          g.appendChild(el("circle", { cx, cy, r: "16", fill: "transparent" }));
+
+          if (isSelected) {
+            g.appendChild(
+              el("circle", {
+                cx,
+                cy,
+                r: "14",
+                fill: "none",
+                stroke: currentDayObj && currentDayObj.special === "跨年夜" ? "var(--ny)" : pinColor,
+                "stroke-width": "2.4",
+                class: "pin-halo"
+              })
+            );
+          }
+
+          if (inPlan) {
+            g.appendChild(el("circle", { cx, cy, r: isSelected ? "9" : "7.5", fill: pinColor, stroke: "var(--surface)", "stroke-width": "2.2" }));
+          } else {
+            g.appendChild(el("circle", { cx, cy, r: "5", fill: "var(--surface)", stroke: "var(--muted)", "stroke-width": "1.6" }));
+          }
+
+          const [dx, dy, anchor] = city.offset;
+          const labelText = inPlan ? `${city.name} (${dayBadge})` : `${city.name} (本方案略过)`;
+          g.appendChild(
+            el("text", {
+              x: cx + dx,
+              y: cy + dy,
+              "font-size": inPlan ? (isSelected ? "14" : "13") : "11.5",
+              "font-weight": inPlan ? "700" : "500",
+              "text-anchor": anchor,
+              fill: isSelected ? pinColor : "var(--text)",
+              stroke: "var(--surface)",
+              "stroke-width": "3.5",
+              "paint-order": "stroke"
+            }, labelText)
+          );
+
+          if (inPlan) {
+            g.addEventListener("mouseenter", () => showTooltip(city.name, `${dayBadge} · 海拔 ${city.altitude}`, cx, cy));
+            g.addEventListener("mouseleave", hideTooltip);
+            g.addEventListener("click", (e) => {
+              e.stopPropagation();
+              const matching = plan.days
+                .map((d, i) => (d.cityId === city.id || d.endCityId === city.id ? i : -1))
+                .filter((i) => i !== -1);
+              const curPos = matching.indexOf(activeDayIdx);
+              activeDayIdx = curPos !== -1 ? matching[(curPos + 1) % matching.length] : matching[0];
+              renderAll();
+            });
+            g.addEventListener("keydown", (e) => {
+              if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                g.dispatchEvent(new MouseEvent("click"));
+              }
+            });
+          }
+
+          viewport.appendChild(g);
+        });
+
+        svg.appendChild(viewport);
+        applyViewportTransform();
+
+        // Legend
+        document.getElementById("map-legend").innerHTML = `
+          <span class="legend-item">
+            <span class="pill-dot" style="background:${plan.color}"></span>
+            本方案途径城市 / 动线
+          </span>
+          <span class="legend-item">
+            <span class="pill-dot" style="background:var(--ny)"></span>
+            跨年 / 返程直飞
+          </span>
+          <span class="legend-item" style="opacity:0.75;">点击地图城市可切换对应日程</span>
+        `;
+      }
+
+      function renderSidebar() {
+        const plan = PLANS[activePlanId];
+        const card = document.getElementById("detail-card");
+
+        if (activeDayIdx === -1) {
+          card.innerHTML = `
+            <div class="detail-top">
+              <span class="route-tag">
+                <span class="pill-dot" style="background:${plan.color}"></span>
+                ${plan.shortName} · 7天6晚总览
+              </span>
+              <span>12/28 – 1/3</span>
+            </div>
+
+            <div class="spot-heading">
+              <h2>${plan.title.replace(/^方案\s[ABC]\s*·\s*/, "")}</h2>
+              <span class="badge" style="color:${plan.color};border-color:${plan.color};">${plan.badge}</span>
+            </div>
+
+            <div class="transit-banner">🚄 去程：12/28 贵阳北高铁进滇 &nbsp;|&nbsp; ✈ 返程：1/3 晚直飞成都</div>
+
+            <div class="meta-grid">
+              <div>
+                <div class="meta-label">出发日期</div>
+                <div class="meta-val">12月28日 周一</div>
+              </div>
+              <div>
+                <div class="meta-label">跨年站点</div>
+                <div class="meta-val">${plan.days[3].cityName} (12/31)</div>
+              </div>
+              <div>
+                <div class="meta-label">返程落地</div>
+                <div class="meta-val">1月3日 周日晚</div>
+              </div>
+            </div>
+
+            <div class="info-block">
+              <div class="info-block-title">方案亮点</div>
+              <p>${plan.overviewDesc}</p>
+            </div>
+
+            <div class="detail-nav">
+              <button id="start-d1" type="button" class="btn btn-square active">从 D1 (12/28) 开始浏览 →</button>
+              <button id="jump-ny" type="button" class="btn btn-square ny-highlight">直接看 12/31 跨年夜</button>
+            </div>
+          `;
+          document.getElementById("start-d1").addEventListener("click", () => {
+            activeDayIdx = 0;
+            renderAll();
+          });
+          document.getElementById("jump-ny").addEventListener("click", () => {
+            activeDayIdx = 3;
+            renderAll();
+          });
+        } else {
+          const d = plan.days[activeDayIdx];
+          card.innerHTML = `
+            <div class="detail-top">
+              <span class="route-tag">
+                <span class="pill-dot" style="background:${plan.color}"></span>
+                ${plan.shortName} · ${d.day} · ${d.date}（${d.weekday}）
+              </span>
+              <span>第 ${activeDayIdx + 1} / 7 天</span>
+            </div>
+
+            <div class="spot-heading">
+              <h2>${d.title}</h2>
+              <span class="badge">${d.cityName}</span>
+              ${d.special ? `<span class="badge ny">${d.special === "跨年夜" ? "🎉 跨年夜" : "✨ 元旦"}</span>` : ""}
+            </div>
+
+            <div class="transit-banner">${d.transit}</div>
+
+            <div class="timeline">
+              <div class="tl-item"><span class="tl-label">上午</span>${d.morning}</div>
+              <div class="tl-item"><span class="tl-label">下午</span>${d.afternoon}</div>
+              <div class="tl-item"><span class="tl-label">晚上</span>${d.evening}</div>
+            </div>
+
+            <div class="info-block">
+              <div class="info-block-title">🏨 住宿建议</div>
+              <p>${d.hotel}</p>
+            </div>
+
+            <div class="info-block">
+              <div class="info-block-title">🍜 当日美食</div>
+              <p>${d.food}</p>
+            </div>
+
+            <div class="info-block">
+              <div class="info-block-title">💡 贴心提醒</div>
+              <p>${d.tip}</p>
+            </div>
+
+            <div class="detail-nav">
+              <button id="prev-day" type="button" class="btn btn-square">← 上一天</button>
+              <button id="back-overview" type="button" class="btn btn-square">全程总览</button>
+              <button id="next-day" type="button" class="btn btn-square">下一天 →</button>
+            </div>
+          `;
+          document.getElementById("prev-day").addEventListener("click", () => {
+            activeDayIdx = (activeDayIdx - 1 + plan.days.length) % plan.days.length;
+            renderAll();
+          });
+          document.getElementById("back-overview").addEventListener("click", () => {
+            activeDayIdx = -1;
+            renderAll();
+          });
+          document.getElementById("next-day").addEventListener("click", () => {
+            activeDayIdx = (activeDayIdx + 1) % plan.days.length;
+            renderAll();
+          });
+        }
+
+        // 7-day quick list
+        const listEl = document.getElementById("spot-list");
+        listEl.innerHTML = "";
+        plan.days.forEach((d, idx) => {
+          const isSelected = activeDayIdx === idx;
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "spot-row" + (isSelected ? " active" : "");
+          btn.innerHTML = `
+            <span class="spot-row-left">
+              <span class="pill-dot" style="background:${d.special === "跨年夜" ? "var(--ny)" : plan.color}"></span>
+              <span class="spot-row-name">${d.day} ${d.date}</span>
+              <span class="spot-row-sub">${d.title}</span>
+            </span>
+            <span class="spot-row-days">${d.cityName}</span>
+          `;
+          btn.addEventListener("click", () => {
+            activeDayIdx = idx;
+            renderAll();
+          });
+          listEl.appendChild(btn);
+        });
+      }
+
+      function renderChecklistAndBudget() {
+        const listEl = document.getElementById("checklist");
+        listEl.innerHTML = "";
+        let doneCount = 0;
+
+        CHECKLIST_ITEMS.forEach((item) => {
+          const checked = Boolean(checklistState[item.id]);
+          if (checked) doneCount++;
+          const label = document.createElement("label");
+          label.className = "check-item" + (checked ? " done" : "");
+          const input = document.createElement("input");
+          input.type = "checkbox";
+          input.checked = checked;
+          input.addEventListener("change", () => {
+            checklistState[item.id] = input.checked;
+            saveChecklist();
+            renderChecklistAndBudget();
+          });
+          const span = document.createElement("span");
+          span.textContent = item.text;
+          label.appendChild(input);
+          label.appendChild(span);
+          listEl.appendChild(label);
+        });
+
+        document.getElementById("check-progress").textContent = `已完成 ${doneCount} / ${CHECKLIST_ITEMS.length}`;
+
+        const plan = PLANS[activePlanId];
+        const b = plan.budget;
+        document.getElementById("budget-card").innerHTML = `
+          <h3>
+            <span>💰 两人 7天6晚 预算与穿衣参考</span>
+            <span class="badge" style="color:${plan.color};border-color:${plan.color};">${plan.shortName}</span>
+          </h3>
+          <div class="budget-total">
+            <span>双人总预算（含元旦溢价）</span>
+            <span style="color:var(--primary);">${b.total}</span>
+          </div>
+          <div class="budget-rows">
+            <div class="budget-box">
+              <div class="meta-label">高铁+直飞机票</div>
+              <div class="meta-val">${b.traffic}</div>
+            </div>
+            <div class="budget-box">
+              <div class="meta-label">6晚品质住宿</div>
+              <div class="meta-val">${b.hotel}</div>
+            </div>
+            <div class="budget-box">
+              <div class="meta-label">餐饮门票包车</div>
+              <div class="meta-val">${b.other}</div>
+            </div>
+          </div>
+          <p><strong>🧥 穿衣建议：</strong>${b.packing}</p>
+        `;
+      }
+
+      function renderPacking() {
+        const totalItems = PACKING_GROUPS.reduce((sum, g) => sum + g.items.length, 0);
+        const totalDone = PACKING_GROUPS.reduce(
+          (sum, g) => sum + g.items.filter((it) => Boolean(packingState[it.id])).length,
+          0
+        );
+        document.getElementById("pack-progress").textContent = `已装入 ${totalDone} / ${totalItems}`;
+
+        const filtersEl = document.getElementById("pack-filters");
+        filtersEl.innerHTML = "";
+        const cats = [{ id: "all", label: `全部分类 (${totalItems})` }].concat(
+          PACKING_GROUPS.map((g) => ({
+            id: g.id,
+            label: `${g.title} (${g.items.filter((it) => Boolean(packingState[it.id])).length}/${g.items.length})`
+          }))
+        );
+        cats.forEach((c) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "btn" + (activePackCat === c.id ? " active" : "");
+          btn.textContent = c.label;
+          btn.addEventListener("click", () => {
+            activePackCat = c.id;
+            renderPacking();
+          });
+          filtersEl.appendChild(btn);
+        });
+
+        const gridEl = document.getElementById("packing-grid");
+        gridEl.innerHTML = "";
+        const visibleGroups = activePackCat === "all"
+          ? PACKING_GROUPS
+          : PACKING_GROUPS.filter((g) => g.id === activePackCat);
+
+        visibleGroups.forEach((group) => {
+          const doneInGroup = group.items.filter((it) => Boolean(packingState[it.id])).length;
+          const card = document.createElement("div");
+          card.className = "pack-group";
+
+          const titleRow = document.createElement("div");
+          titleRow.className = "pack-group-title";
+          titleRow.innerHTML = `<span>${group.title}</span><span class="pack-group-count">${doneInGroup} / ${group.items.length}</span>`;
+          card.appendChild(titleRow);
+
+          group.items.forEach((item) => {
+            const checked = Boolean(packingState[item.id]);
+            const label = document.createElement("label");
+            label.className = "pack-item" + (checked ? " done" : "");
+            const input = document.createElement("input");
+            input.type = "checkbox";
+            input.checked = checked;
+            input.addEventListener("change", () => {
+              packingState[item.id] = input.checked;
+              savePacking();
+              renderPacking();
+            });
+            const span = document.createElement("span");
+            span.textContent = item.text;
+            label.appendChild(input);
+            label.appendChild(span);
+            card.appendChild(label);
+          });
+
+          gridEl.appendChild(card);
+        });
+      }
+
+      function setupInteractions() {
+        document.getElementById("theme-toggle").addEventListener("click", () => {
+          isDark = !isDark;
+          document.documentElement.setAttribute("data-theme", isDark ? "dark" : "light");
+          renderAll();
+        });
+
+        document.getElementById("reset-checks").addEventListener("click", () => {
+          checklistState = {};
+          saveChecklist();
+          renderChecklistAndBudget();
+        });
+
+        document.getElementById("reset-pack").addEventListener("click", () => {
+          packingState = {};
+          savePacking();
+          renderPacking();
+        });
+
+        document.getElementById("zoom-in").addEventListener("click", () => {
+          zoom = Math.min(2.4, +(zoom + 0.25).toFixed(2));
+          applyViewportTransform();
+        });
+        document.getElementById("zoom-out").addEventListener("click", () => {
+          zoom = Math.max(0.85, +(zoom - 0.25).toFixed(2));
+          applyViewportTransform();
+        });
+        document.getElementById("zoom-reset").addEventListener("click", () => {
+          zoom = 1;
+          panX = 0;
+          panY = 0;
+          applyViewportTransform();
+        });
+
+        const svg = document.getElementById("yunnan-svg");
+        svg.addEventListener("wheel", (e) => {
+          e.preventDefault();
+          const delta = e.deltaY < 0 ? 0.14 : -0.14;
+          zoom = Math.min(2.4, Math.max(0.85, +(zoom + delta).toFixed(2)));
+          applyViewportTransform();
+          hideTooltip();
+        }, { passive: false });
+
+        svg.addEventListener("pointerdown", (e) => {
+          if (e.target.closest("g[role='button']")) return;
+          isDragging = true;
+          svg.classList.add("dragging");
+          svg.setPointerCapture(e.pointerId);
+          dragStart = { x: e.clientX, y: e.clientY, panX, panY };
+        });
+
+        svg.addEventListener("pointermove", (e) => {
+          if (!isDragging) return;
+          const rect = svg.getBoundingClientRect();
+          panX = dragStart.panX + (e.clientX - dragStart.x) * (600 / rect.width);
+          panY = dragStart.panY + (e.clientY - dragStart.y) * (520 / rect.height);
+          applyViewportTransform();
+        });
+
+        const stopDrag = () => {
+          if (!isDragging) return;
+          isDragging = false;
+          svg.classList.remove("dragging");
+        };
+        svg.addEventListener("pointerup", stopDrag);
+        svg.addEventListener("pointercancel", stopDrag);
+      }
+
+      function renderAll() {
+        renderControls();
+        renderMap();
+        renderSidebar();
+        renderChecklistAndBudget();
+        renderPacking();
+      }
+
+      setupInteractions();
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
