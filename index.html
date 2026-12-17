@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>彩云之南 · 12/28–1/3 大理洱海日出跨年攻略</title>
+  <title>彩云之南 · 12/28–1/3 丽江·虎香·大理跨年攻略</title>
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="云南跨年攻略" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
@@ -876,10 +876,10 @@
     <header class="header">
       <div class="title-group">
         <h1>
-          彩云之南 · 12/28–1/3 大理洱海日出跨年攻略
-          <span class="badge primary">极致错峰反走 · 低商业化</span>
+          彩云之南 · 12/28–1/3 丽江·虎香自驾·大理跨年攻略
+          <span class="badge primary">仅换1次酒店 · 低商业化</span>
         </h1>
-        <p>情侣两人 · 贵阳✈丽江（工作日雪山）→ 香格里拉 → 大理洱海跨年看2027第一场日出 → 大理✈成都（7天6晚）</p>
+        <p>情侣两人 · 贵阳✈丽江(连住3晚：虎香自驾+雪山蓝月谷) → 大理(连住3晚：洱海跨年吃逛) → 大理✈成都</p>
       </div>
       <div>
         <button id="theme-toggle" type="button" class="btn">切换深色主题</button>
@@ -905,7 +905,7 @@
             <button id="zoom-out" type="button" title="缩小">－</button>
             <button id="zoom-reset" type="button" title="重置视图">重置</button>
           </div>
-          <svg id="yunnan-svg" viewBox="0 0 640 520" role="img" aria-label="云南错峰反走精细导览地图"></svg>
+          <svg id="yunnan-svg" viewBox="0 0 640 520" role="img" aria-label="丽江虎香大理精细导览地图"></svg>
           <div id="map-tooltip" class="map-tooltip" role="status" aria-live="polite"></div>
         </div>
 
@@ -915,7 +915,7 @@
             <span>N↑</span>
             <span>·</span>
             <span class="scale-line" aria-hidden="true"></span>
-            <span id="scale-label">约 100 km</span>
+            <span id="scale-label">约 80 km</span>
           </div>
         </footer>
       </section>
@@ -953,28 +953,28 @@
 
       <div class="card tip-card">
         <h3>
-          <span>💰 两人预算与穿衣参考（错峰反走版）</span>
+          <span>💰 两人预算与穿衣参考（松弛 3+3 版）</span>
           <span class="badge primary">7天6晚</span>
         </h3>
         <div class="budget-total">
-          <span>双人总预算（双飞+省内动车）</span>
-          <span style="color:var(--primary);">¥8,600 – ¥11,600 / 两人</span>
+          <span>双人总预算（双飞+租车+住宿）</span>
+          <span style="color:var(--primary);">¥8,200 – ¥11,200 / 两人</span>
         </div>
         <div class="budget-rows">
           <div class="budget-box">
             <div class="meta-label">双飞+省内动车</div>
-            <div class="meta-val">¥3,400 – 4,400</div>
+            <div class="meta-val">¥3,100 – 4,100</div>
           </div>
           <div class="budget-box">
             <div class="meta-label">6晚品质住宿</div>
-            <div class="meta-val">¥2,600 – 3,800</div>
+            <div class="meta-val">¥2,500 – 3,700</div>
           </div>
           <div class="budget-box">
-            <div class="meta-label">餐饮门票包车</div>
+            <div class="meta-label">租车门票餐饮</div>
             <div class="meta-val">¥2,600 – 3,400</div>
           </div>
         </div>
-        <p><strong>🧥 穿衣建议：</strong>前 3 天丽江/香格里拉海拔高、早晚零下至 5°C，穿羽绒服/防风冲锋衣+毛衣内搭（香格里拉备围巾手套）；后 3 天降回大理白天晒太阳 14–16°C 很舒服，适合毛衣/大衣拍洱海日出大片。</p>
+        <p><strong>🧥 穿衣建议：</strong>全程过夜最高仅 2400–2700m（零香格里拉过夜），早晚 0–6°C 备羽绒服/防风冲锋衣 + 好看毛衣内搭；白天出太阳 14–16°C 很温暖，玉龙雪山 4680m 风大备防风帽与手套。</p>
       </div>
     </section>
 
@@ -1002,15 +1002,14 @@
   <script>
     (function () {
       const SVG_NS = "http://www.w3.org/2000/svg";
-      const CHECK_STORAGE_KEY = "yn_ny_checklist_v3";
+      const CHECK_STORAGE_KEY = "yn_ny_checklist_v4";
       const PACK_STORAGE_KEY = "yn_ny_packing_v1";
 
-      // Chronological view tabs matching reversed itinerary
       const MAP_VIEWS = [
-        { id: "overview", label: "🗺 滇西北反走全景", scaleText: "约 100 km" },
-        { id: "lijiang", label: "🏔 丽江 · 雪山古村 (D1–D2)", scaleText: "约 8 km" },
-        { id: "shangrila", label: "🏯 香格里拉 · 藏地 (D3–D4上午)", scaleText: "约 6 km" },
-        { id: "dali", label: "🌊 大理 · 洱海跨年日出 (D4–D7)", scaleText: "约 10 km" }
+        { id: "overview", label: "🗺 滇西北精华全景", scaleText: "约 80 km" },
+        { id: "lijiang", label: "🏔 丽江 · 雪山古村 (D1 / D3)", scaleText: "约 8 km" },
+        { id: "hutiaoxia", label: "🚗 虎香公路精华自驾 (D2 往返)", scaleText: "约 15 km" },
+        { id: "dali", label: "🌊 大理 · 洱海跨年慢逛 (D4–D7)", scaleText: "约 10 km" }
       ];
 
       const YUNNAN_BORDER = [
@@ -1043,50 +1042,50 @@
           altLabel: "2450m",
           title: "贵阳直飞丽江 · 入住雪山古村",
           cityName: "丽江",
-          transit: "✈ 直飞 贵阳龙洞堡 → 丽江三义机场（约1.5h）+ 打车40min赴白沙/束河/玉湖村",
+          transit: "✈ 直飞 贵阳龙洞堡 → 丽江三义机场（约1.5h）+ 取车/打车赴古村",
           morning: "贵阳直飞约 1.5 小时落地丽江三义机场，绕开商业化重的大研古城，直奔雪山脚下静谧古村。",
-          afternoon: "入住玉湖村、白沙古镇外围或束河静谧民宿，喝抬头即见玉龙雪山的手冲咖啡，慢走适应 2400m 海拔。",
-          evening: "吃地道纳西腊排骨火锅，在市区正规药店/超市买好氧气瓶（¥15–25/瓶），早睡蓄力迎明日雪山。",
-          hotel: "玉湖村（原生态石头村）/ 白沙古镇外围 / 束河古镇（连住2晚）",
+          afternoon: "入住玉湖村、白沙外围或束河民宿（连住 3 晚不搬行李），喝雪山咖啡、逛龙女湖轻松适应 2400m 海拔。",
+          evening: "吃地道纳西腊排骨火锅，在市区超市备好氧气瓶（¥15–25/瓶）及次日自驾零食水，早点休息。",
+          hotel: "玉湖村（雪山石头村）/ 白沙古镇外围 / 束河古镇（连住3晚）",
           food: "纳西腊排骨火锅、鸡豆凉粉、雪山手冲咖啡",
-          tip: "刚到丽江首晚动作放缓不饮酒不洗澡过久，为明天工作日错峰上 4680m 雪山打好底子。",
+          tip: "D1 不赶任何景点，留足时间适应高原，为明天虎香公路自驾和 D3 玉龙雪山蓄满精力。",
           defaultSpot: "lj_yuhu"
         },
         {
           day: "D2",
           date: "12/29",
           weekday: "周二",
-          mapView: "lijiang",
-          altMax: 4680,
-          altLabel: "4680m*",
-          title: "工作日错峰玉龙雪山 · 蓝月谷文海",
-          cityName: "丽江",
-          transit: "🚐 景区包车 / 雪山专线直达东巴谷 & 甘海子（约45min）",
-          morning: "周二纯工作日错峰上雪山（大索道超好抢、几乎不排队！），早起在东巴谷/甘海子看日照金山，乘大索道登 4680m。",
-          afternoon: "下山游览晴天蒂芙尼蓝的蓝月谷；时间体力充沛可顺路去几乎无商业化的「文海村」高山草甸放空。",
-          evening: "回束河/白沙古镇吃黑山羊火锅或纳西烤鱼，整理行李准备明天动车赴香格里拉。",
-          hotel: "玉湖村 / 白沙 / 束河古镇（续住）",
-          food: "黑山羊火锅、纳西烤鱼、水性杨花汤",
-          tip: "把最容易排队的玉龙雪山压在周二工作日，体验感比元旦假期好十倍！4680m 慢走吸氧不勉强。",
-          defaultSpot: "lj_glacier"
+          mapView: "hutiaoxia",
+          altMax: 2650,
+          altLabel: "2650m",
+          title: "虎香公路精华自驾（当天往返）",
+          cityName: "丽江 ↔ 虎香公路",
+          transit: "🚗 丽江自驾往返虎跳峡 + 哈巴观景台 + 白水台（约310km · 充足耗时约10h）",
+          morning: "08:30 出发走丽香高速 1.2h 到虎跳峡（玩上/中虎跳 1–1.5h）→ 沿虎香盘山路慢开打卡哈巴雪山观景台并在哈巴村吃午饭。",
+          afternoon: "13:15 抵「白水台」（下午顺光奶蓝色，玩 1–1.5h）；15:15 准时返程，17:20 前驶出盘山路进高速回丽江（不开山路夜车！）。",
+          evening: "约 18:30 回到丽江同一家民宿，吃热腾腾的黑山羊火锅彻底放松。（若想睡懒觉可到哈巴即折返，仅需 7–8h）",
+          hotel: "玉湖村 / 白沙 / 束河古镇（续住第2晚）",
+          food: "哈巴村农家菜、丽江黑山羊火锅、纳西烤鱼",
+          tip: "时间卡点很关键：15:15 必须从白水台往回走，确保天黑前回到虎跳峡高速口；早晚阴坡弯道慢行防暗冰。",
+          defaultSpot: "ht_haba"
         },
         {
           day: "D3",
           date: "12/30",
           weekday: "周三",
-          mapView: "shangrila",
-          altMax: 3380,
-          altLabel: "3300m",
-          title: "动车赴香格里拉 · 工作日包场松赞林寺",
-          cityName: "丽江 → 香格里拉",
-          transit: "🚄 动车 丽江 → 香格里拉（约1.5h）+ 🚗 打车15min进古城/松赞林寺",
-          morning: "上午从丽江站乘动车穿越虎跳峡峡谷抵香格里拉，入住独克宗古城「地暖 + 弥散供氧」民宿放行李。",
-          afternoon: "工作日几乎包场游览松赞林寺（绕拉姆央措湖木栈道拍金顶倒影与藏服情侣照），节奏放慢防高反。",
-          evening: "傍晚登龟山公园一起推动世界最大转经筒祈福，吃热腾腾牦牛肉火锅、喝酥油茶，首晚不洗头洗澡。",
-          hotel: "独克宗古城（必选「地暖 + 弥散供氧」房型）",
-          food: "牦牛肉火锅、酥油茶、青稞饼、藏香猪",
-          tip: "前两天在丽江适应过 2400m 后再上 3300m 会轻松很多；下午寺庙侧逆光也很有质感。",
-          defaultSpot: "xg_songzan"
+          mapView: "lijiang",
+          altMax: 4680,
+          altLabel: "4680m*",
+          title: "工作日错峰玉龙雪山 · 蓝月谷文海",
+          cityName: "丽江",
+          transit: "🚗 自驾赴东巴谷 / 甘海子（约45min，省掉雪山包车费）",
+          morning: "适应高原满 48 小时且周三纯工作日人少！随缘看玉龙雪山日照金山（东巴谷/甘海子），乘大索道登 4680m。",
+          afternoon: "下山游览晴天蒂芙尼蓝的蓝月谷；体力好顺路去零商业化的「文海村」高山草甸放空，傍晚若不异地开去大理可先还车。",
+          evening: "回束河/白沙古镇吃纳西土鸡火锅，收拾行李准备明天上午睡饱赴大理跨年。",
+          hotel: "玉湖村 / 白沙 / 束河古镇（续住第3晚）",
+          food: "纳西土鸡火锅、水性杨花汤、包浆豆腐",
+          tip: "周三工作日大索道好抢且少排队；若不想早起或怕高反，改坐云杉坪索道（3240m）+ 蓝月谷也极舒服。",
+          defaultSpot: "lj_glacier"
         },
         {
           day: "D4",
@@ -1094,17 +1093,17 @@
           weekday: "周四",
           special: "跨年夜",
           mapView: "dali",
-          altMax: 3270,
+          altMax: 2400,
           altLabel: "1970m",
-          title: "上午纳帕海 → 下午奔大理洱海跨年",
-          cityName: "香格里拉 → 大理",
-          transit: "🚗 上午免费环纳帕海（20min）+ 🚄 下午动车 香格里拉 → 大理（约3h直达）",
-          morning: "上午包车走纳帕海免费环湖公路（依拉草原）看冬日黑颈鹤与雪山倒影（或选普达措属都湖雪景），中午返站。",
-          afternoon: "乘下午动车约 3 小时直达大理！海拔从 3300m 降回 1970m 瞬间满血复活，打车直奔才村/龙龛海边小院。",
-          evening: "避开古城商业街！吃顿白族酸辣鱼/野生菌火锅后，在海边小院露台喝热红酒听洱海涛声看苍山星空，浪漫迎 2027！",
-          hotel: "才村 / 龙龛一线临海静谧小院（方便明早直接看日出）",
+          title: "睡饱赴大理 · 安静洱海露台跨年",
+          cityName: "丽江 → 大理",
+          transit: "🚄 动车 丽江 → 大理（约1.5h）或 🚗 自驾大丽高速赴大理（约2h，异地还车）",
+          morning: "睡到自然醒，在雪山古村喝最后一杯热拿铁，中午从容出发赴海拔仅 1970m 的大理。",
+          afternoon: "抵大理入住才村或龙龛一线临海静谧小院（连住 3 晚或西2东1），沿湖边慢逛喂冬季红嘴鸥。",
+          evening: "避开古城商业街！吃顿白族酸辣鱼/野生菌火锅后，在临海小院露台喝热红酒听洱海涛声看星空，浪漫迎 2027！",
+          hotel: "才村 / 龙龛一线临海静谧小院（方便明早看 1/1 日出）",
           food: "白族酸辣鱼、野生菌火锅、烤饵块",
-          tip: "12/31 下午直奔大理，既避开丽江拥挤跨年人群，又在低海拔温暖海边度过最舒心的一晚。",
+          tip: "仅换这一次酒店就再也不搬行李了！才村和龙龛比古城安静得多，跨年夜彻底属于你们两个人。",
           defaultSpot: "dl_caicun"
         },
         {
@@ -1115,15 +1114,15 @@
           mapView: "dali",
           altMax: 1970,
           altLabel: "1970m",
-          title: "2027 第一场洱海日出 · 廊道北段骑行",
+          title: "2027 第一场洱海日出 · 海西吃逛",
           cityName: "大理",
-          transit: "🚲 洱海西岸生态廊道北段骑行（龙龛 → 才村 → 廊桥 → 海舌外围 → 喜洲田园）",
-          morning: "新年最高光时刻！清晨 07:45 在龙龛码头或才村海边一起看 2027 第一场苍山洱海日出，与红水杉、红嘴鸥合影！",
-          afternoon: "跳过商业旅拍扎堆段，骑行清静的生态廊道北段（廊桥—海舌外围—喜洲冬日田园），吃现烤喜洲破酥粑粑。",
-          evening: "傍晚可去大理古城南门偏巷安静小酒馆坐坐，或回海边小院吃白族土八碗彻底放松。",
-          hotel: "才村/龙龛续住 或 转住海东静谧海景房",
-          food: "喜洲破酥粑粑、烤乳扇、白族土八碗",
-          tip: "早晨 7:30–8:15 看日出风凉记得披羽绒服；廊道北段（廊桥往海舌方向）游人少、风景原生态。",
+          transit: "🚲 洱海西岸生态廊道清静段骑行（龙龛 → 才村 → 廊桥 → 海舌外围）",
+          morning: "清晨 07:45 在龙龛码头或才村海边看 2027 第一场苍山洱海日出，拍焦糖红水杉与成群红嘴鸥！（不去苍山与喜洲）",
+          afternoon: "骑行最清静的生态廊道北段（廊桥—海舌外围）吹海风晒太阳，找一家安静海景咖啡馆发呆吃甜品。",
+          evening: "去大理古城南门偏巷找本地人吃的白族私房菜或小酒馆小酌，吃吃逛逛不赶场。",
+          hotel: "才村 / 龙龛续住（或转住海东临海房）",
+          food: "白族土八碗、雕梅小排、烤乳扇",
+          tip: "海西贴着苍山适合上午顺光+看日出；明天把海东安排在下午顺光看日落，光线全天满分！",
           defaultSpot: "dl_longkan"
         },
         {
@@ -1133,15 +1132,15 @@
           mapView: "dali",
           altMax: 2020,
           altLabel: "1970m",
-          title: "海东苍山日落 · 鹿卧山与小普陀",
+          title: "环海东慢游 · 鹿卧山看苍山日落",
           cityName: "大理",
-          transit: "🚗 租车 / 包车慢游洱海东线（双廊静谧露台 → 挖色小普陀 → 鹿卧山 → 文笔村）",
-          morning: "睡到自然醒，去双廊安静海景咖啡馆看苍山十九峰倒影（不逛商业主街只看海发呆）。",
-          afternoon: "沿环海东路打卡挖色/小普陀成群海鸥、原生态礁石海崖「鹿卧山」与通海「文笔村彩虹公路」。",
-          evening: "入住海东或下关临海酒店看苍山金色日落，吃木瓜酸辣鱼（离次日大理凤仪机场仅 25–40 分钟）。",
-          hotel: "海东静谧海景房 或 下关临海酒店（近大理机场）",
-          food: "木瓜酸辣鱼、雕梅小排、烤乳扇",
-          tip: "下午顺光看苍山十九峰绝美；最后两晚住海东/下关，周日去机场完全不绕路。",
+          transit: "🚗 租车 / 包车慢游环海东路（双廊静谧露台 → 挖色小普陀 → 鹿卧山 → 文笔村）",
+          morning: "睡到自然醒出发环海东，去双廊安静临海咖啡露台正面远眺苍山十九峰与洱海（不逛商业主街）。",
+          afternoon: "沿环海东路打卡挖色/小普陀海鸥群、原生态海崖「鹿卧山」与通海「文笔村彩虹路」，下午顺光看苍山洱海金色日落！",
+          evening: "吃木瓜酸辣鱼；若这晚住海东或下关临海酒店，明天去大理凤仪机场仅需 25–40 分钟。",
+          hotel: "才村续住 或 海东/下关临海酒店（近机场）",
+          food: "木瓜酸辣鱼、老奶洋芋、手冲咖啡",
+          tip: "海东正对西侧苍山，16:30–18:10 苍山雪顶与湖面被夕阳染成金粉色，是一整天最美时刻。",
           defaultSpot: "dl_luwoshan"
         },
         {
@@ -1154,17 +1153,17 @@
           title: "洱海早咖 · 大理凤仪直飞回成都",
           cityName: "大理 → 成都",
           transit: "✈ 直飞 大理凤仪机场 → 成都天府/双流（约1.5h，建议15:00–19:00航班）",
-          morning: "睡到自然醒，在洱海边喝最后一杯热拿铁，去本地市场买现烤鲜花饼、诺邓火腿、雕梅与高原水果。",
-          afternoon: "从海东/下关打车 25–40 分钟抵大理凤仪机场，乘直飞航班返回成都。",
-          evening: "晚上稳稳落地成都，结束极致错峰、低商业化且浪漫看日出跨年的 7天6晚 云南之旅！",
+          morning: "睡到自然醒，在洱海边喝最后一杯热拿铁，去本地菜市场买现烤鲜花饼、诺邓火腿、雕梅与高原草莓。",
+          afternoon: "打车（或异地租车直接机场还车）抵大理凤仪机场，乘直飞航班返回成都。",
+          evening: "晚上稳稳落地成都，结束仅换 1 次酒店、彻底轻松且风景拉满的 7天6晚 云南跨年之旅！",
           hotel: "回到成都温馨的家",
           food: "大理稀豆粉饵丝、现烤玫瑰鲜花饼、高原草莓",
-          tip: "元旦返程提前 1.5–2 小时到机场值机；充电宝随身带，未用完的氧气瓶留酒店勿过安检。",
+          tip: "元旦返程提前 1.5–2 小时到机场值机；充电宝随身带，未用完的氧气瓶留酒店勿带去安检。",
           defaultSpot: "dl_airport"
         }
       ];
 
-      // 25 Detailed anti-commercialization spots across Lijiang (10), Shangri-La (5), Dali (10)
+      // Detailed scenic spots for Lijiang (10), Hutiaoxia-Huxiang (6), Dali (9 - no Xizhou)
       const REGIONAL_SPOTS = {
         lijiang: [
           {
@@ -1176,11 +1175,11 @@
             role: "featured",
             color: "var(--r-nw)",
             alt: "4506–4680m",
-            when: "D2 周二上午（错峰大索道）",
+            when: "D3 周三上午（错峰大索道）",
             stay: "2–2.5 小时",
             transit: "甘海子游客中心乘景交+大索道",
-            highlights: ["4680m 最高打卡石碑", "万年冰川雪峰", "工作日几乎不排队"],
-            tip: "周二工作日大索道极好抢！栈道爬升慢慢走，备好氧气瓶（市区 ¥15–25 买）、墨镜与暖宝宝。"
+            highlights: ["4680m 最高打卡石碑", "万年冰川雪峰", "适应48小时后再上超稳"],
+            tip: "D3 周三纯工作日人少好抢票！栈道爬升慢慢走，备好氧气瓶、墨镜与暖宝宝；不想抢票选云杉坪索道也很美。"
           },
           {
             id: "lj_bluemoon",
@@ -1191,11 +1190,11 @@
             role: "featured",
             color: "var(--r-eco)",
             alt: "2800m",
-            when: "D2 下午（大索道下山后）",
+            when: "D3 下午（大索道下山后）",
             stay: "1.5–2 小时",
             transit: "甘海子景交大巴直达（约10min）",
             highlights: ["玉液湖/镜潭湖", "白水台钙华瀑布", "雪山倒影"],
-            tip: "晴天中午到下午 3 点阳光直射湖面，湖水呈通透蒂芙尼蓝！沿着木栈道往下步行最出片。"
+            tip: "晴天中午到下午 3 点阳光直射湖面呈通透蒂芙尼蓝！沿着木栈道往下步行最出片。"
           },
           {
             id: "lj_ganhaizi",
@@ -1206,11 +1205,11 @@
             role: "spot",
             color: "var(--r-nw)",
             alt: "3100m",
-            when: "D2 清晨日照金山 / 景交枢纽",
+            when: "D3 清晨日照金山 / 景交枢纽",
             stay: "30–40 分钟",
-            transit: "玉湖/束河出发约 35–45min 车程",
-            highlights: ["玉龙雪山日照金山", "雪山脚大草甸", "换乘中心"],
-            tip: "12月底日出约 07:50–08:05，提前看当晚云量，看完日出无缝接大索道时段最省时。"
+            transit: "玉湖/束河自驾约 35–45min",
+            highlights: ["玉龙雪山日照金山", "雪山脚大草甸", "停车场枢纽"],
+            tip: "12月底日出约 07:50–08:05，随缘拉开窗帘晴天就早起看日出+接大索道，多云就睡懒觉。"
           },
           {
             id: "lj_dongba",
@@ -1221,7 +1220,7 @@
             role: "spot",
             color: "var(--r-warn)",
             alt: "2680m",
-            when: "D2 早起日照金山优选机位",
+            when: "D3 早起日照金山优选机位",
             stay: "30–45 分钟",
             transit: "距玉湖村/束河仅约 20–30min",
             highlights: ["免费日照金山湖面倒影", "十三峰全景", "顺路不绕路"],
@@ -1236,10 +1235,10 @@
             role: "featured",
             color: "var(--r-eco)",
             alt: "2700m",
-            when: "D1 下午入住优选（极低商业化）",
-            stay: "住 2 晚 / 半日",
-            transit: "距三义机场打车约 50min，距雪山极近",
-            highlights: ["原生态纳西石头屋", "龙女湖雪山倒影", "满天星空", "洛克故居"],
+            when: "D1–D3 连住 3 晚优选",
+            stay: "住 3 晚",
+            transit: "距三义机场约 50min，距雪山极近",
+            highlights: ["原生态纳西石头屋", "龙女湖雪山倒影", "满天星空", "极低商业化"],
             tip: "避开大研古城喧嚣的首选！玉龙雪山脚下第一个村庄，原住民多、夜间极安静，推门就是雪山。"
           },
           {
@@ -1251,9 +1250,9 @@
             role: "spot",
             color: "var(--r-eco)",
             alt: "3100m",
-            when: "D2 下午小众秘境备选",
+            when: "D3 下午小众秘境备选",
             stay: "1.5 小时",
-            transit: "玉湖/白沙盘山路包车约 40min",
+            transit: "玉湖/白沙盘山路自驾约 40min",
             highlights: ["零商业化高山草甸", "雪山+湖泊牧场", "牛羊成群"],
             tip: "藏在玉龙雪山南麓的高原盆地草甸，几乎没有旅行团，只有风声、牛羊和雪山，超治愈。"
           },
@@ -1270,7 +1269,7 @@
             stay: "1.5–2 小时",
             transit: "距玉湖村 15min，距束河 15min",
             highlights: ["二楼雪山露台咖啡", "老街扎染小巷", "白沙壁画"],
-            tip: "主街白天略有人气，但外围与傍晚 17:00 后非常清静；抬头直面巨大雪山喝热美式很惬意。"
+            tip: "外围与傍晚 17:00 后非常清静；抬头直面巨大雪山喝热美式很惬意。"
           },
           {
             id: "lj_shuhe",
@@ -1281,11 +1280,11 @@
             role: "spot",
             color: "var(--r-nw)",
             alt: "2420m",
-            when: "D1–D2 住宿稳妥选",
-            stay: "住宿主选",
+            when: "D1–D3 住宿稳妥选",
+            stay: "连住 3 晚",
             transit: "距高铁站约 25min，距机场约 45min",
-            highlights: ["九鼎龙潭清泉", "宽敞石板街好打车", "高性价比庭院民宿"],
-            tip: "比大研古城安静得多、周边餐厅和超市配套齐全，怕玉湖村晚上太冷就选束河，省心舒适。"
+            highlights: ["九鼎龙潭清泉", "宽敞好停车", "高性价比庭院民宿"],
+            tip: "比大研古城安静得多、周边餐厅和超市配套齐全，租车自驾进出停车非常方便。"
           },
           {
             id: "lj_station",
@@ -1296,11 +1295,11 @@
             role: "hub",
             color: "var(--primary)",
             alt: "2380m",
-            when: "D3 上午乘动车赴香格里拉",
+            when: "D4 乘动车赴大理（若不异地自驾）",
             stay: "交通枢纽",
             transit: "距束河/白沙打车约 25–35min",
-            highlights: ["丽香铁路出发站", "1.5h 直达香格里拉"],
-            tip: "D3 上午从这里乘动车穿越虎跳峡去香格里拉，注意提前 30 分钟到站安检。"
+            highlights: ["1.5h 动车直达大理", "站外可还车"],
+            tip: "D3 晚在市区还车，D4 中午轻松坐 1.5h 动车去大理也很省心；或者直接异地开车去大理。"
           },
           {
             id: "lj_airport",
@@ -1313,87 +1312,102 @@
             alt: "2240m",
             when: "D1 12/28 贵阳直飞抵达",
             stay: "入滇门户",
-            transit: "距束河/白沙打车约 40–50min",
-            highlights: ["贵阳直飞约 1.5h", "机场高速直通市区"],
-            tip: "落地后直接打网约车去玉湖村或束河古镇，不用在市区停留，直接开启雪山静谧假期。"
+            transit: "机场高速直通市区，约 45min 进村",
+            highlights: ["贵阳直飞约 1.5h", "机场内/市区可取租车"],
+            tip: "落地后直接去玉湖村或束河古镇，不用在市区停留，直接开启雪山静谧假期。"
           }
         ],
 
-        shangrila: [
+        hutiaoxia: [
           {
-            id: "xg_station",
-            name: "香格里拉高铁站",
-            lon: 99.685,
-            lat: 27.785,
-            offset: [-12, 14, "end"],
+            id: "ht_lijiang",
+            name: "丽江出发/返程（玉湖/束河）",
+            lon: 100.21,
+            lat: 26.93,
+            offset: [14, 4, "start"],
             role: "hub",
             color: "var(--primary)",
-            alt: "3280m",
-            when: "D3 中午抵达 / D4 下午赴大理",
-            stay: "交通枢纽",
-            transit: "距独克宗古城打车约 15min",
-            highlights: ["D3 丽江来此 1.5h", "D4 直达大理约 3h"],
-            tip: "刚出站海拔已 3280m，提行李放慢脚步勿小跑；D4 下午从这里直接坐动车去大理跨年！"
+            alt: "2420m",
+            when: "D2 08:30 出发 · 18:30 返抵",
+            stay: "起止据点",
+            transit: "走丽香高速往北约 75km（1.2h）",
+            highlights: ["一早加满油备足水零食", "晚上回同一家民宿吃火锅"],
+            tip: "强烈建议 08:30 前出发！上午早出门，才能保证 15:15 从白水台往回开、天黑前走出虎香盘山路。"
           },
           {
-            id: "xg_dukezong",
-            name: "独克宗古城 & 大转经筒",
-            lon: 99.71,
-            lat: 27.812,
+            id: "ht_town",
+            name: "虎跳峡高速口（路况分界）",
+            lon: 100.04,
+            lat: 27.15,
+            offset: [-14, 14, "end"],
+            role: "spot",
+            color: "var(--r-eco)",
+            alt: "1850m",
+            when: "09:40 进山 / 17:20 前务必回到此",
+            stay: "路况切换点",
+            transit: "丽香高速出口即入虎香公路",
+            highlights: ["全高速↔双车道盘山路分界", "补给点/洗手间"],
+            tip: "自驾安全红线：返程争取 17:20–17:30 回到这里上高速，剩下的 1.2 小时全高速开回丽江极轻松！"
+          },
+          {
+            id: "ht_upper",
+            name: "上虎跳峡景区",
+            lon: 100.06,
+            lat: 27.185,
+            offset: [-14, 4, "end"],
+            role: "spot",
+            color: "var(--r-nw)",
+            alt: "1800m",
+            when: "D2 09:50–11:00（1小时轻松逛）",
+            stay: "1 小时",
+            transit: "高速口开车约 15min 即达",
+            highlights: ["扶梯/平缓栈道不累", "虎跳石巨浪轰鸣", "老少皆宜"],
+            tip: "栈道修得很平缓且有付费扶梯可选，想省体力或怕晒可以直接逛上虎跳，震撼度已经很高。"
+          },
+          {
+            id: "ht_mid",
+            name: "中虎跳峡 / 悬崖咖啡",
+            lon: 100.135,
+            lat: 27.24,
+            offset: [14, 4, "start"],
+            role: "featured",
+            color: "var(--r-nw)",
+            alt: "1950m",
+            when: "D2 沿虎香公路绝美峡谷段",
+            stay: "30–45 分钟",
+            transit: "距上虎跳沿江盘山公路约 30min",
+            highlights: ["两山夹一江极限视野", "悬崖公路打卡", "不用下谷底"],
+            tip: "去白水台的话**不要徒步下到中虎跳谷底**（来回要 2.5h 会严重超时），就在路边观景台/悬崖咖啡拍照最香！"
+          },
+          {
+            id: "ht_haba",
+            name: "哈巴雪山观景台 / 哈巴村",
+            lon: 100.135,
+            lat: 27.375,
             offset: [14, 4, "start"],
             role: "featured",
             color: "var(--r-xg)",
-            alt: "3300m",
-            when: "D3 晚住宿 & 龟山祈福",
-            stay: "住 1 晚",
-            transit: "香格里拉市区核心枢纽",
-            highlights: ["龟山公园世界最大转经筒", "地暖+供氧藏式民宿", "牦牛肉暖锅"],
-            tip: "冬天游客只有丽江的 1/3 很安静！D3 晚务必选「地暖 + 弥散供氧」房间，和对象顺时针转三圈转经筒祈福。"
+            alt: "2650m",
+            when: "D2 11:30–12:30（观雪山+午饭）",
+            stay: "1 小时",
+            transit: "距中虎跳沿盘山公路爬升约 40min",
+            highlights: ["正面仰望 5396m 哈巴雪山", "哈巴村农家土鸡", "极少游客"],
+            tip: "自驾弹性开关：如果到这已经 13:00 以后或觉得盘山路累了，就在哈巴观景台拍照吃午饭直接折返（总计仅 7–8h）！"
           },
           {
-            id: "xg_songzan",
-            name: "松赞林寺",
-            lon: 99.71,
-            lat: 27.865,
-            offset: [14, -6, "start"],
+            id: "ht_baishuitai",
+            name: "白水台（中国棉花堡）",
+            lon: 100.04,
+            lat: 27.50,
+            offset: [14, 4, "start"],
             role: "featured",
-            color: "var(--r-xg)",
-            alt: "3380m",
-            when: "D3 周三下午（工作日几乎包场）",
-            stay: "2–2.5 小时",
-            transit: "古城打车约 15min（5km）",
-            highlights: ["“小布达拉宫”金顶", "拉姆央措湖环湖倒影", "藏服情侣旅拍"],
-            tip: "周三工作日游客稀少！绕拉姆央措湖木栈道走半圈，远景拍寺庙全貌倒影非常安静震撼。"
-          },
-          {
-            id: "xg_napa",
-            name: "纳帕海 / 依拉草原",
-            lon: 99.64,
-            lat: 27.88,
-            offset: [0, 22, "middle"],
-            role: "spot",
-            color: "var(--r-eco)",
-            alt: "3270m",
-            when: "D4 上午（去大理前轻松逛）",
-            stay: "1.5–2 小时",
-            transit: "古城包车约 20min",
-            highlights: ["免费环湖公路", "冬季黑颈鹤/斑头雁", "水上公路拍照"],
-            tip: "不用买景点门票！让司机走免费“环湖路/水上公路”绕半圈，海拔仅 3270m 轻松惬意，中午回站赴大理。"
-          },
-          {
-            id: "xg_pudacuo",
-            name: "普达措国家公园",
-            lon: 99.96,
-            lat: 27.89,
-            offset: [0, 22, "middle"],
-            role: "spot",
-            color: "var(--r-nw)",
-            alt: "3600–3700m",
-            when: "D4 上午备选（喜欢雪景森林）",
-            stay: "2.5 小时",
-            transit: "古城包车约 35min（22km）",
-            highlights: ["属都湖冬日雪景木栈道", "悠然松鼠", "高山冰湖"],
-            tip: "若 D3 晚睡得很好且特别喜欢林海雪原可早起去普达措属都湖；否则选纳帕海更省体力赶下午动车。"
+            color: "var(--ny)",
+            alt: "2380m",
+            when: "D2 14:00–15:15（15:15准时返程）",
+            stay: "1–1.5 小时",
+            transit: "哈巴村再开约 45min（约32km）",
+            highlights: ["奶蓝色钙华梯池", "下午顺光绝美", "原生态几乎无商业"],
+            tip: "下午阳光正打在钙华池上呈梦幻奶蓝色！栈道不大 1 小时逛完拍完，**15:15 务必上车返程**天黑前出山。"
           }
         ],
 
@@ -1410,23 +1424,8 @@
             when: "D6 上午只看海喝咖啡",
             stay: "1.5 小时",
             transit: "环海东路北端",
-            highlights: ["苍山十九峰正面全景", "临海咖啡露台", "避开主街小吃摊"],
-            tip: "不逛双廊商业主街，直接选一家临海露台咖啡馆晒太阳看苍山十九峰，体验最好。"
-          },
-          {
-            id: "dl_xizhou",
-            name: "喜洲田园外围",
-            lon: 100.13,
-            lat: 25.85,
-            offset: [-14, 4, "end"],
-            role: "spot",
-            color: "var(--r-eco)",
-            alt: "1975m",
-            when: "D5 下午骑行北段终点",
-            stay: "1.5 小时",
-            transit: "海舌/廊桥骑行约 20min",
-            highlights: ["外围冬日田园栈道", "现烤喜洲破酥粑粑", "白族老宅"],
-            tip: "绕开中午挤满拍照人的“转角楼”路口，往外围田园小路散步，买个热乎破酥粑粑边走边吃。"
+            highlights: ["苍山十九峰正面全景", "临海咖啡露台", "避开商业主街"],
+            tip: "不逛双廊商业街，直接找一家临海露台咖啡馆晒太阳看苍山十九峰，体验最好。"
           },
           {
             id: "dl_haishe",
@@ -1438,10 +1437,10 @@
             color: "var(--r-eco)",
             alt: "1968m",
             when: "D5 下午（生态廊道清净段）",
-            stay: "1.5 小时",
+            stay: "1.5–2 小时",
             transit: "才村向北骑行约 30–40min",
-            highlights: ["生态廊道最清静绿道", "废弃桥洞大片", "孤独的树/湿地"],
-            tip: "用廊桥—海舌这段替代拥挤的磻溪 S 弯！同样是一线临海绿道，但人少一半以上、拍照自由度极高。"
+            highlights: ["生态廊道最清静绿道", "孤独的树/桥洞", "湿地水鸟"],
+            tip: "不去喜洲古镇也不挤 S 弯，用廊桥—海舌这段绿道替代！人少一半以上、拍照和吹海风自由度极高。"
           },
           {
             id: "dl_luwoshan",
@@ -1452,11 +1451,11 @@
             role: "featured",
             color: "var(--r-nw)",
             alt: "1968m",
-            when: "D6 下午东线看海重头戏",
-            stay: "1–1.5 小时",
+            when: "D6 下午海东看海鸥 & 苍山日落",
+            stay: "1.5 小时",
             transit: "双廊南下环海东路约 20min",
             highlights: ["鹿卧山原生态礁石海崖", "冬日漫天红嘴鸥", "苍山金色晚霞"],
-            tip: "鹿卧山有天然海蚀洞与开阔礁石滩，几乎没有商铺；小普陀岸边冬天海鸥密集，顺路拍剪影极美。"
+            tip: "鹿卧山有天然海蚀洞与开阔礁石滩，几乎没有商铺；小普陀岸边冬天海鸥密集，顺路拍日落剪影绝美。"
           },
           {
             id: "dl_caicun",
@@ -1468,10 +1467,10 @@
             color: "var(--ny)",
             alt: "1968m",
             when: "D4 12/31 安静跨年夜主场",
-            stay: "住 2 晚",
+            stay: "连住 2–3 晚",
             transit: "距大理高铁站打车约 35min",
-            highlights: ["听海风露台热红酒跨年", "清晨出门即看日出", "无酒吧喧嚣"],
-            tip: "D4 下午从香格里拉降回 1970m 入住才村临海小院，晚上在露台吹海风看星空跨年，安静又松弛！"
+            highlights: ["听海风露台热红酒跨年", "出门即生态廊道", "无酒吧喧嚣"],
+            tip: "D4 下午抵大理住进才村临海小院，晚上在露台吹海风看苍山星空跨年，安静又松弛！"
           },
           {
             id: "dl_longkan",
@@ -1486,7 +1485,7 @@
             stay: "1.5–2 小时",
             transit: "才村沿生态廊道向南 10min",
             highlights: ["2027 第一场洱海日出", "焦糖红水杉林", "成群红嘴鸥"],
-            tip: "1月1日早上 07:30 到水杉岸边占位，07:50 左右太阳从海东升起洒满红嘴鸥，新年氛围感拉满！"
+            tip: "注意：海西适合上午顺光看日出+喂海鸥（下午背光看日落要去海东）！1/1 早上 07:30 到水杉岸边占位。"
           },
           {
             id: "dl_oldtown",
@@ -1501,7 +1500,7 @@
             stay: "1.5–2 小时",
             transit: "距龙龛码头约 10min 车程",
             highlights: ["避开复兴路/洋人街", "巷弄白族私房菜", "安静清吧"],
-            tip: "绕开旅游团扎堆的复兴路与洋人街，专去南门、博爱路或玉洱路巷子里找本地人吃的菌子/酸辣鱼。"
+            tip: "绕开商业重灾区复兴路与洋人街，专去南门、博爱路或玉洱路巷子里找本地人吃的菌子/酸辣鱼。"
           },
           {
             id: "dl_wenbi",
@@ -1512,11 +1511,11 @@
             role: "spot",
             color: "var(--r-nw)",
             alt: "2020m",
-            when: "D6 下午顺路海景",
+            when: "D6 下午顺路海景日落",
             stay: "45 分钟",
-            transit: "海东线南段，距海东酒店近",
-            highlights: ["通向洱海的坡道公路", "俯瞰下关与苍山全貌"],
-            tip: "顺路去海东或下关酒店前拍几张公路海景，比人工商业楼盘“理想邦”更自然。"
+            transit: "海东线南段，距海东/下关近",
+            highlights: ["通向洱海的坡道公路", "正面看苍山夕阳"],
+            tip: "下午顺路拍公路海景与苍山晚霞，比人造商业楼盘“理想邦”自然很多。"
           },
           {
             id: "dl_airport",
@@ -1531,7 +1530,7 @@
             stay: "返程离滇",
             transit: "距海东/下关打车仅 25–40min",
             highlights: ["直飞成都约 1.5h", "元旦返程建议15:00–19:00"],
-            tip: "D6 晚住海东或下关，D7 睡到自然醒去机场超近，晚上轻松回到成都温暖的家。"
+            tip: "提前 1.5–2 小时到机场值机；异地租车可直接约在机场停车场还车，超级方便。"
           },
           {
             id: "dl_station",
@@ -1542,22 +1541,22 @@
             role: "hub",
             color: "var(--primary)",
             alt: "1980m",
-            when: "D4 下午香格里拉动车抵达",
+            when: "D4 下午丽江动车抵达（若乘动车）",
             stay: "交通枢纽",
-            transit: "香格里拉直达约 3h，打车去才村 35min",
-            highlights: ["香格里拉→大理直达动车", "站外可取环海租车"],
-            tip: "D4 下午动车直达这里后直接去才村/龙龛入住，瞬间从 3300m 回到舒适 1970m。"
+            transit: "丽江动车约 1.5h，打车去才村 35min",
+            highlights: ["大丽动车到达站", "站外可租环海车"],
+            tip: "若 D3 晚在丽江还了车，D4 坐 1.5h 动车到这里再打车进才村即可。"
           }
         ]
       };
 
       const CHECKLIST_ITEMS = [
         { id: "c1", text: "锁定 12/28 贵阳 → 丽江 直飞机票 + 1/3 下午 大理 → 成都 直飞机票" },
-        { id: "c2", text: "优先订好 12/31 大理才村/龙龛跨年临海房（看 1/1 日出核心房源！）" },
-        { id: "c3", text: "预订 12/28–29 丽江（玉湖村/白沙/束河连住2晚）& 12/30 香格里拉「地暖+供氧」房" },
-        { id: "c4", text: "提前预约 12/29（周二）玉龙雪山冰川公园大索道票（工作日超好抢！）" },
-        { id: "c5", text: "12306 买好 12/30 丽江→香格里拉（1.5h）与 12/31 香格里拉→大理（约3h）动车票" },
-        { id: "c6", text: "到丽江市区超市现买氧气瓶（¥15–25/瓶）；提前看好大理环海东线租车/包车" }
+        { id: "c2", text: "预订丽江同一家民宿连住 3 晚（12/28–30 玉湖村/白沙外围/束河）" },
+        { id: "c3", text: "预订大理临海民宿连住 3 晚（12/31–1/2 才村/龙龛看日出，或海西2晚+海东1晚）" },
+        { id: "c4", text: "预订 D2 丽江租车（确定在丽江还车坐动车，还是丽江取、大理机场异地还车）" },
+        { id: "c5", text: "预约 12/30（周三）玉龙雪山冰川公园大索道票（或云杉坪索道）" },
+        { id: "c6", text: "D1 到丽江超市现买氧气瓶（¥15–25/瓶）与次日自驾路上的零食饮用水" }
       ];
 
       const PACKING_GROUPS = [
@@ -1566,9 +1565,9 @@
           title: "🪪 证件与票务",
           items: [
             { id: "p_id", text: "身份证 ×2（双飞登机、动车、酒店、景区实名核验）" },
-            { id: "p_dl", text: "驾驶证（环洱海自驾/租车必备，有证的都带）" },
+            { id: "p_dl", text: "驾驶证（D2 虎香公路自驾 + 环洱海租车必备，有证都带）" },
             { id: "p_disc", text: "优惠证件（学生证/教师资格证等，部分景区减免）" },
-            { id: "p_cash", text: "少量现金（¥100–200 零钱，转经祈福/小摊备用）" }
+            { id: "p_cash", text: "少量现金（¥100–200 零钱，山区停车/小摊备用）" }
           ]
         },
         {
@@ -1576,7 +1575,7 @@
           title: "☀️ 高原防晒与保湿",
           items: [
             { id: "p_sun", text: "高倍防晒霜 SPF50+ PA++++（不托运须 ≤100ml）" },
-            { id: "p_glass", text: "墨镜 ×2（雪山防刺眼 + 洱海日出/晴天护眼）" },
+            { id: "p_glass", text: "墨镜 ×2（雪山防刺眼 + 洱海日出/自驾防逆光）" },
             { id: "p_lip", text: "润唇膏 ×2（人手一支随身装兜，防高原干裂）" },
             { id: "p_moist", text: "保湿面霜 + 补水面膜 + 护手霜 + 身体乳" },
             { id: "p_nose", text: "生理盐水鼻腔喷雾（或棉签+红霉素软膏防鼻干出血）" }
@@ -1587,10 +1586,10 @@
           title: "💊 高反与应急药品",
           items: [
             { id: "p_pain", text: "布洛芬 / 对乙酰氨基酚（饭后缓轻度头痛，胃弱选后者）" },
-            { id: "p_gluc", text: "葡萄糖口服液 + 巧克力/士力架（雪山快速补能）" },
+            { id: "p_gluc", text: "葡萄糖口服液 + 巧克力/士力架（自驾 & 雪山快速补能）" },
             { id: "p_stom", text: "肠胃药（蒙脱石散/健胃消食片，应对菌子/火锅）" },
             { id: "p_cold", text: "感冒冲剂 / 维C泡腾片（防着凉诱发高反，勿叠加吃）" },
-            { id: "p_aid", text: "晕车药/晕车贴 + 创可贴 + 碘伏棉签（氧气当地现买）" }
+            { id: "p_aid", text: "晕车药/晕车贴（虎香盘山弯道多建议备）+ 创可贴" }
           ]
         },
         {
@@ -1598,17 +1597,17 @@
           title: "📷 数码与情侣拍照",
           items: [
             { id: "p_pb", text: "充电宝（≤20000mAh 且 3C 标识清晰，随身带严禁托运）" },
-            { id: "p_chg", text: "多口氮化镓快充头 + 数据线（解决民宿床头插座不够）" },
+            { id: "p_chg", text: "多口氮化镓快充头 + 车载点烟器快充线（D2 自驾用）" },
             { id: "p_tripod", text: "轻便蓝牙自拍杆 / 桌面三脚架（拍日照金山与洱海日出）" },
             { id: "p_cam", text: "相机 + 备用电池 + 内存卡（电池贴身放随身带上飞机）" },
-            { id: "p_ear", text: "蓝牙耳机（往返航班和 3h 动车一起追剧听歌）" }
+            { id: "p_ear", text: "蓝牙耳机 + 手机车载支架（D2 自驾导航看虎香公路）" }
           ]
         },
         {
           id: "comfort",
           title: "🧳 旅途舒适好物",
           items: [
-            { id: "p_cup", text: "保温杯（高原随时喝热水，过安检前倒空水即可）" },
+            { id: "p_cup", text: "保温杯（高原与自驾随时喝热水，过安检前倒空水即可）" },
             { id: "p_warm", text: "暖宝宝贴（雪山贴后背脚底，也能贴手机背面防关机）" },
             { id: "p_bag", text: "随身轻便双肩包（上雪山/骑洱海装水、氧气与外套）" },
             { id: "p_sleep", text: "一次性洗脸巾 + 隔音耳塞 + 蒸汽眼罩（航班/小院安睡）" },
@@ -1618,7 +1617,7 @@
       ];
 
       let activeDayIdx = -1; // -1: 全程总览, 0..6: D1..D7
-      let activeMapView = "overview"; // overview | lijiang | shangrila | dali
+      let activeMapView = "overview"; // overview | lijiang | hutiaoxia | dali
       let selectedSpotId = null;
       let listTab = "spots";
       let activePackCat = "all";
@@ -1751,8 +1750,8 @@
           const btn = document.createElement("button");
           btn.type = "button";
           btn.className = "btn" + (isNY ? " ny-highlight" : "") + (isActive ? " active" : "");
-          const shortCity = d.cityName.includes("→") ? d.cityName.split(" → ")[1] : d.cityName;
-          btn.textContent = `${d.day} ${d.date} ${shortCity}${isNY ? " 跨年" : d.special ? " 日出" : ""}`;
+          const shortLabels = ["D1 丽江", "D2 虎香", "D3 雪山", "D4 跨年", "D5 日出", "D6 海东", "D7 返蓉"];
+          btn.textContent = `${shortLabels[idx]} (${d.date})`;
           btn.addEventListener("click", () => selectDay(idx));
           dayPills.appendChild(btn);
         });
@@ -1770,7 +1769,7 @@
         });
 
         const activeViewObj = MAP_VIEWS.find((v) => v.id === activeMapView);
-        document.getElementById("scale-label").textContent = activeViewObj ? activeViewObj.scaleText : "约 100 km";
+        document.getElementById("scale-label").textContent = activeViewObj ? activeViewObj.scaleText : "约 80 km";
       }
 
       function addMapDefs(svg) {
@@ -1785,8 +1784,8 @@
       function renderOverviewMap(svg) {
         function proj(lon, lat) {
           return [
-            +(65 + (lon - 98.8) * 104).toFixed(1),
-            +(48 + (28.6 - lat) * 105).toFixed(1)
+            +(80 + (lon - 99.1) * 125).toFixed(1),
+            +(46 + (28.1 - lat) * 128).toFixed(1)
           ];
         }
 
@@ -1794,17 +1793,17 @@
 
         // Graticule
         const grat = el("g", { opacity: "0.28" });
-        [99, 100, 101, 102, 103].forEach((lon) => {
-          const [x1, y1] = proj(lon, 28.8);
-          const [x2, y2] = proj(lon, 24.3);
+        [99.5, 100.0, 100.5, 101.0, 101.5, 102.0].forEach((lon) => {
+          const [x1, y1] = proj(lon, 28.2);
+          const [x2, y2] = proj(lon, 24.8);
           grat.appendChild(el("line", { x1, y1, x2, y2, stroke: "var(--border)", "stroke-width": "1", "stroke-dasharray": "4 4" }));
-          grat.appendChild(el("text", { x: x1 + 3, y: 20, "font-size": "11", fill: "var(--muted)" }, `${lon}°E`));
+          grat.appendChild(el("text", { x: x1 + 3, y: 18, "font-size": "11", fill: "var(--muted)" }, `${lon.toFixed(1)}°E`));
         });
-        [25, 26, 27, 28].forEach((lat) => {
-          const [x1, y1] = proj(98.2, lat);
-          const [x2, y2] = proj(104.2, lat);
+        [25.5, 26.0, 26.5, 27.0, 27.5].forEach((lat) => {
+          const [x1, y1] = proj(98.6, lat);
+          const [x2, y2] = proj(103.5, lat);
           grat.appendChild(el("line", { x1, y1, x2, y2, stroke: "var(--border)", "stroke-width": "1", "stroke-dasharray": "4 4" }));
-          grat.appendChild(el("text", { x: 12, y: y1 - 4, "font-size": "11", fill: "var(--muted)" }, `${lat}°N`));
+          grat.appendChild(el("text", { x: 10, y: y1 - 4, "font-size": "11", fill: "var(--muted)" }, `${lat.toFixed(1)}°N`));
         });
         vp.appendChild(grat);
 
@@ -1812,60 +1811,38 @@
         const borderPts = YUNNAN_BORDER.map(([lon, lat]) => proj(lon, lat).join(",")).join(" ");
         vp.appendChild(el("polygon", { points: borderPts, fill: "url(#yn-grad)", stroke: "var(--border)", "stroke-width": "2", "stroke-linejoin": "round", opacity: "0.9" }));
 
-        // Rivers
-        const jinsha = [[99.1, 28.6], [99.6, 27.35], [100.05, 26.85], [100.28, 27.18], [100.55, 26.5], [101.6, 26.05], [102.8, 26.7]];
-        const lancang = [[98.95, 28.7], [99.12, 27.2], [99.28, 25.8], [99.7, 24.7]];
-        [jinsha, lancang].forEach((pts, idx) => {
-          const d = pts.map(([lo, la], i) => (i === 0 ? "M" : "L") + proj(lo, la).join(",")).join(" ");
-          vp.appendChild(el("path", { d, fill: "none", stroke: "var(--river)", "stroke-width": "2", "stroke-dasharray": "4 3", opacity: "0.42", "stroke-linecap": "round" }));
-          const [lx, ly] = proj(pts[1][0], pts[1][1]);
-          vp.appendChild(el("text", { x: lx - 8, y: ly + 12, "font-size": "11", fill: "var(--river)", opacity: "0.85", "text-anchor": "end" }, idx === 0 ? "金沙江" : "澜沧江"));
-        });
+        // Jinsha River curving through Tiger Leaping Gorge
+        const jinsha = [[99.4, 27.7], [99.8, 27.1], [100.06, 27.18], [100.14, 27.24], [100.28, 27.15], [100.55, 26.6], [101.4, 26.1]];
+        const dRiver = jinsha.map(([lo, la], i) => (i === 0 ? "M" : "L") + proj(lo, la).join(",")).join(" ");
+        vp.appendChild(el("path", { d: dRiver, fill: "none", stroke: "var(--river)", "stroke-width": "2.2", "stroke-dasharray": "4 3", opacity: "0.45", "stroke-linecap": "round" }));
 
         // Erhai
         const erhaiPts = ERHAI_POLY.map(([lo, la]) => proj(lo, la).join(",")).join(" ");
         vp.appendChild(el("polygon", { points: erhaiPts, fill: "var(--lake)", opacity: "0.55", stroke: "var(--river)", "stroke-width": "1" }));
 
-        // Mountains
-        const peaks = [
-          { name: "玉龙雪山 5596m", lon: 100.18, lat: 27.15, dx: -10, dy: -6, anchor: "end" },
-          { name: "哈巴雪山 5396m", lon: 100.10, lat: 27.32, dx: 10, dy: -4, anchor: "start" },
+        // Snow Mountains
+        [
+          { name: "玉龙雪山 5596m", lon: 100.18, lat: 27.12, dx: 12, dy: 2, anchor: "start" },
+          { name: "哈巴雪山 5396m", lon: 100.10, lat: 27.32, dx: -10, dy: -4, anchor: "end" },
           { name: "苍山 4122m", lon: 100.06, lat: 25.72, dx: -10, dy: 4, anchor: "end" }
-        ];
-        peaks.forEach((pk) => {
+        ].forEach((pk) => {
           const [px, py] = proj(pk.lon, pk.lat);
           vp.appendChild(el("polygon", { points: `${px},${py - 9} ${px - 8},${py + 5} ${px + 8},${py + 5}`, fill: "var(--surface)", stroke: "var(--muted)", "stroke-width": "1.2", opacity: "0.75" }));
           vp.appendChild(el("text", { x: px + pk.dx, y: py + pk.dy, "font-size": "11", fill: "var(--muted)", "text-anchor": pk.anchor }, pk.name));
         });
 
-        // Tiger Leaping Gorge
-        const [tx, ty] = proj(100.11, 27.23);
-        vp.appendChild(el("circle", { cx: tx, cy: ty, r: "3.5", fill: "var(--r-warn)" }));
-        vp.appendChild(el("text", { x: tx - 8, y: ty + 3, "font-size": "11", fill: "var(--muted)", "text-anchor": "end" }, "虎跳峡(动车穿峡)"));
-
-        // Muted reference landmarks
-        [
-          { name: "梅里雪山", lon: 98.95, lat: 28.35 },
-          { name: "泸沽湖", lon: 100.78, lat: 27.70 }
-        ].forEach((ref) => {
-          const [rx, ry] = proj(ref.lon, ref.lat);
-          vp.appendChild(el("circle", { cx: rx, cy: ry, r: "3.5", fill: "var(--muted)", opacity: "0.35" }));
-          vp.appendChild(el("text", { x: rx + 7, y: ry + 3, "font-size": "11", fill: "var(--muted)", opacity: "0.65" }, ref.name));
-        });
-
         const hubCoords = {
-          guiyang: [570, 275],
-          lijiang: proj(100.23, 26.88),
-          shangrila: proj(99.71, 27.82),
-          dali: proj(100.23, 25.66),
+          guiyang: [565, 255],
+          lijiang: proj(100.22, 26.90),
+          hutiaoxia: proj(100.08, 27.38),
+          dali: proj(100.22, 25.68),
           chengdu: [535, 62]
         };
 
-        // Reversed Route Legs: Guiyang -✈-> Lijiang -🚄-> Shangri-La -🚄-> Dali -✈-> Chengdu
         const legs = [
           { from: "guiyang", to: "lijiang", curve: -0.14, color: "var(--r-nw)", label: "✈ 贵阳直飞 1.5h (D1)", portal: true, labelDy: -8 },
-          { from: "lijiang", to: "shangrila", curve: -0.22, color: "var(--r-xg)", label: "🚄 动车 1.5h (D3)", labelDy: -6 },
-          { from: "shangrila", to: "dali", curve: 0.25, color: "var(--r-eco)", label: "🚄 动车约3h直达 (D4跨年)", labelDy: 14 },
+          { from: "lijiang", to: "hutiaoxia", curve: -0.25, color: "var(--r-xg)", label: "🚗 虎香公路当天往返 (D2)", labelDy: -8 },
+          { from: "lijiang", to: "dali", curve: 0.20, color: "var(--r-eco)", label: "🚄1.5h 或 🚗2h 赴大理 (D4跨年)", labelDy: 14 },
           { from: "dali", to: "chengdu", curve: 0.16, color: "var(--ny)", label: "✈ 大理直飞成都 1.5h (D7)", portal: true, labelDy: 12 }
         ];
 
@@ -1910,11 +1887,11 @@
           vp.appendChild(el("text", { x: px, y: py + 12, "font-size": "11", "text-anchor": "middle", fill: "var(--muted)" }, p.sub));
         });
 
-        // 3 Clickable Hub Cities
+        // 3 Clickable Hub Nodes
         const hubs = [
-          { view: "lijiang", name: "丽江 · 雪山古村", sub: "D1·D2（工作日错峰雪山·点看10景点）", xy: hubCoords.lijiang, color: "var(--r-nw)", offset: [14, 2, "start"] },
-          { view: "shangrila", name: "香格里拉 · 藏地", sub: "D3·D4上午（工作日包场·点看5景点）", xy: hubCoords.shangrila, color: "var(--r-xg)", offset: [14, -4, "start"] },
-          { view: "dali", name: "大理 · 洱海跨年", sub: "D4晚跨年–D7返蓉（点看10景点）", xy: hubCoords.dali, color: "var(--ny)", offset: [14, 16, "start"] }
+          { view: "hutiaoxia", name: "虎跳峡 · 哈巴 · 白水台", sub: "D2 自驾精华段（点击看6景点路书）", xy: hubCoords.hutiaoxia, color: "var(--r-xg)", offset: [14, -4, "start"] },
+          { view: "lijiang", name: "丽江 · 雪山古村（连住3晚）", sub: "D1 抵达 / D3 雪山蓝月谷（点看10景点）", xy: hubCoords.lijiang, color: "var(--r-nw)", offset: [14, 4, "start"] },
+          { view: "dali", name: "大理 · 洱海跨年（连住3晚）", sub: "D4跨年–D7返蓉（点看9景点）", xy: hubCoords.dali, color: "var(--ny)", offset: [14, 14, "start"] }
         ];
         hubs.forEach((h) => {
           const [cx, cy] = h.xy;
@@ -1950,16 +1927,16 @@
           return `${mx},${my}`;
         }).join(" ");
         inset.appendChild(el("polygon", { points: miniPts, fill: "var(--map-fill)", stroke: "var(--border)", "stroke-width": "1" }));
-        inset.appendChild(el("rect", { x: 24, y: 26, width: 42, height: 42, rx: "3", fill: "var(--ny)", "fill-opacity": "0.14", stroke: "var(--ny)", "stroke-width": "1.2", "stroke-dasharray": "2 2" }));
+        inset.appendChild(el("rect", { x: 26, y: 34, width: 34, height: 34, rx: "3", fill: "var(--ny)", "fill-opacity": "0.14", stroke: "var(--ny)", "stroke-width": "1.2", "stroke-dasharray": "2 2" }));
         vp.appendChild(inset);
 
         svg.appendChild(vp);
         applyViewportTransform();
 
         document.getElementById("map-legend").innerHTML = `
-          <span class="legend-item"><span class="pill-dot" style="background:var(--r-nw)"></span>D1–D2 丽江错峰雪山</span>
-          <span class="legend-item"><span class="pill-dot" style="background:var(--r-xg)"></span>D3–D4 香格里拉</span>
-          <span class="legend-item"><span class="pill-dot" style="background:var(--ny)"></span>D4–D7 大理跨年/日出/返蓉</span>
+          <span class="legend-item"><span class="pill-dot" style="background:var(--r-nw)"></span>丽江连住 3 晚</span>
+          <span class="legend-item"><span class="pill-dot" style="background:var(--r-xg)"></span>D2 虎香自驾当天往返</span>
+          <span class="legend-item"><span class="pill-dot" style="background:var(--ny)"></span>大理连住 3 晚跨年/返蓉</span>
         `;
       }
 
@@ -2034,7 +2011,6 @@
         }
         const vp = el("g", { id: "map-viewport" });
 
-        // Snow Mountain Range in northwest
         const mtBg = "24,24 275,24 295,120 220,165 110,175 24,145";
         vp.appendChild(el("polygon", { points: mtBg, fill: "var(--mountain)", opacity: "0.55" }));
         [[115, 76], [165, 58], [215, 68], [140, 112], [190, 108]].forEach(([px, py]) => {
@@ -2042,13 +2018,11 @@
         });
         vp.appendChild(el("text", { x: 112, y: 146, "font-size": "12", "font-weight": "700", fill: "var(--muted)", "text-anchor": "middle" }, "玉龙雪山十三峰 (5596m)"));
 
-        // Blue Moon Valley stylized pools
         [[100.23, 27.13], [100.245, 27.13], [100.258, 27.125]].forEach(([lo, la]) => {
           const [bx, by] = proj(lo, la);
           vp.appendChild(el("ellipse", { cx: bx, cy: by, rx: 11, ry: 5, fill: "var(--lake)", opacity: "0.7" }));
         });
 
-        // Main spine: Blue Moon Valley -> Ganhaizi -> Dongba -> Yuhu -> Baisha -> Shuhe -> Station -> Airport
         const spine = [
           [100.245, 27.13], [100.255, 27.08], [100.24, 27.03],
           [100.215, 27.015], [100.21, 26.955], [100.20, 26.915],
@@ -2057,18 +2031,15 @@
         const spineD = spine.map(([lo, la], i) => (i === 0 ? "M" : "L") + proj(lo, la).join(",")).join(" ");
         vp.appendChild(el("path", { d: spineD, fill: "none", stroke: "var(--r-nw)", "stroke-width": "2.6", "stroke-dasharray": "6 4", opacity: "0.85", class: "route-flow" }));
 
-        // Yuhu -> Wenhai branch
         const wenhaiD = `M${proj(100.215, 27.015).join(",")} L${proj(100.165, 26.985).join(",")}`;
         vp.appendChild(el("path", { d: wenhaiD, fill: "none", stroke: "var(--r-eco)", "stroke-width": "2.2", "stroke-dasharray": "4 3", opacity: "0.85" }));
 
-        // Cable car connector Ganhaizi -> Glacier Park
         const cableD = `M${proj(100.255, 27.08).join(",")} L${proj(100.18, 27.12).join(",")}`;
         vp.appendChild(el("path", { d: cableD, fill: "none", stroke: "var(--ny)", "stroke-width": "2.6", "stroke-dasharray": "4 3" }));
 
-        // Travel time annotations
         [
-          { lon: 100.268, lat: 26.99, text: "雪山专线约 45min", color: "var(--r-nw)" },
-          { lon: 100.265, lat: 26.84, text: "D3 赴香格里拉高铁站", color: "var(--primary)" },
+          { lon: 100.268, lat: 26.99, text: "D3 自驾进山约 45min", color: "var(--r-nw)" },
+          { lon: 100.265, lat: 26.84, text: "D4 动车赴大理(1.5h)", color: "var(--primary)" },
           { lon: 100.268, lat: 26.735, text: "D1 贵阳直飞落地(45min进村)", color: "var(--ny)" }
         ].forEach((n) => {
           const [nx, ny] = proj(n.lon, n.lat);
@@ -2081,60 +2052,61 @@
 
         document.getElementById("map-legend").innerHTML = `
           <span class="legend-item"><span class="pill-dot" style="background:var(--r-eco)"></span>原生态古村/草甸（玉湖·文海）</span>
-          <span class="legend-item"><span class="pill-dot" style="background:var(--r-nw)"></span>D2 错峰雪山动线</span>
+          <span class="legend-item"><span class="pill-dot" style="background:var(--r-nw)"></span>D3 错峰雪山蓝月谷</span>
           <span class="legend-item"><span class="pill-dot" style="background:var(--ny)"></span>D1 抵达机场 / 索道</span>
         `;
       }
 
-      function renderShangrilaMap(svg) {
+      function renderHutiaoxiaMap(svg) {
         function proj(lon, lat) {
           return [
-            +(70 + (lon - 99.56) * 1020).toFixed(1),
-            +(55 + (27.96 - lat) * 1680).toFixed(1)
+            +(90 + (lon - 99.95) * 1120).toFixed(1),
+            +(42 + (27.58 - lat) * 605).toFixed(1)
           ];
         }
         const vp = el("g", { id: "map-viewport" });
 
-        const napaPts = [
-          [99.61, 27.93], [99.66, 27.925], [99.675, 27.875], [99.66, 27.835],
-          [99.615, 27.845], [99.595, 27.885]
-        ].map(([lo, la]) => proj(lo, la).join(",")).join(" ");
-        vp.appendChild(el("polygon", { points: napaPts, fill: "var(--lake)", opacity: "0.35", stroke: "var(--r-eco)", "stroke-width": "1.5", "stroke-dasharray": "4 3" }));
-        const [nx, ny] = proj(99.635, 27.905);
-        vp.appendChild(el("text", { x: nx, y: ny, "font-size": "12", "font-weight": "700", fill: "var(--r-eco)", "text-anchor": "middle" }, "依拉草原 · 纳帕海湿地"));
+        // Snow Mountain Zones (Haba & Yulong)
+        vp.appendChild(el("polygon", { points: "170,130 330,130 350,235 190,235", fill: "var(--mountain)", opacity: "0.45" }));
+        vp.appendChild(el("polygon", { points: "270,285 450,285 460,390 280,390", fill: "var(--mountain)", opacity: "0.45" }));
 
-        const [sx, sy] = proj(99.96, 27.915);
-        vp.appendChild(el("ellipse", { cx: sx, cy: sy, rx: 32, ry: 14, fill: "var(--lake)", opacity: "0.52", stroke: "var(--river)", "stroke-width": "1.2" }));
-        vp.appendChild(el("text", { x: sx, y: sy + 4, "font-size": "11", "font-weight": "600", fill: "var(--r-nw)", "text-anchor": "middle" }, "属都湖"));
+        const [hx, hy] = proj(100.10, 27.32);
+        vp.appendChild(el("polygon", { points: `${hx},${hy - 18} ${hx - 18},${hy + 12} ${hx + 18},${hy + 12}`, fill: "var(--surface)", stroke: "var(--muted)", "stroke-width": "1.2" }));
+        vp.appendChild(el("text", { x: hx - 12, y: hy + 4, "font-size": "11.5", "font-weight": "700", fill: "var(--muted)", "text-anchor": "end" }, "哈巴雪山 5396m"));
 
-        const hub = proj(99.71, 27.812);
-        [
-          { to: [99.685, 27.785], label: "约15min(D4去大理)", color: "var(--primary)", dx: -36, dy: 4 },
-          { to: [99.71, 27.865], label: "约15min(D3包场)", color: "var(--r-xg)", dx: 34, dy: 0 },
-          { to: [99.64, 27.88], label: "免费环湖20min", color: "var(--r-eco)", dx: -24, dy: -8 },
-          { to: [99.96, 27.89], label: "包车约35min (22km)", color: "var(--r-nw)", dx: 0, dy: -10 }
-        ].forEach((r) => {
-          const [tx, ty] = proj(r.to[0], r.to[1]);
-          vp.appendChild(el("line", {
-            x1: hub[0], y1: hub[1], x2: tx, y2: ty,
-            stroke: r.color, "stroke-width": "2.6", "stroke-dasharray": "6 4", opacity: "0.88", class: "route-flow"
-          }));
-          const mx = (hub[0] + tx) / 2 + r.dx;
-          const my = (hub[1] + ty) / 2 + r.dy;
-          vp.appendChild(el("text", {
-            x: mx, y: my, "font-size": "11", "font-weight": "700", "text-anchor": "middle",
-            fill: r.color, stroke: "var(--surface)", "stroke-width": "3.5", "paint-order": "stroke"
-          }, r.label));
-        });
+        const [yx, yy] = proj(100.18, 27.10);
+        vp.appendChild(el("polygon", { points: `${yx},${yy - 18} ${yx - 18},${yy + 12} ${yx + 18},${yy + 12}`, fill: "var(--surface)", stroke: "var(--muted)", "stroke-width": "1.2" }));
+        vp.appendChild(el("text", { x: yx + 14, y: yy + 4, "font-size": "11.5", "font-weight": "700", fill: "var(--muted)", "text-anchor": "start" }, "玉龙雪山 5596m"));
 
-        renderRegionalSpots(vp, "shangrila", proj);
+        // Jinsha River slicing between Yulong & Haba (Tiger Leaping Gorge)
+        const riverPts = [[99.97, 27.12], [100.03, 27.15], [100.06, 27.185], [100.135, 27.24], [100.22, 27.32], [100.26, 27.45]];
+        const riverD = riverPts.map(([lo, la], i) => (i === 0 ? "M" : "L") + proj(lo, la).join(",")).join(" ");
+        vp.appendChild(el("path", { d: riverD, fill: "none", stroke: "var(--river)", "stroke-width": "4.5", opacity: "0.45", "stroke-linecap": "round" }));
+        const [rx, ry] = proj(100.22, 27.32);
+        vp.appendChild(el("text", { x: rx + 6, y: ry, "font-size": "11", "font-weight": "600", fill: "var(--river)" }, "金沙江大峡谷"));
+
+        // Segment 1: Lixiang Expressway (Fast, ~1.2h)
+        const hwyPts = [[100.21, 26.93], [100.14, 27.01], [100.08, 27.08], [100.04, 27.15]];
+        const hwyD = hwyPts.map(([lo, la], i) => (i === 0 ? "M" : "L") + proj(lo, la).join(",")).join(" ");
+        vp.appendChild(el("path", { d: hwyD, fill: "none", stroke: "var(--r-eco)", "stroke-width": "3.2", "stroke-linecap": "round", opacity: "0.9" }));
+        const [hxMid, hyMid] = proj(100.11, 27.03);
+        vp.appendChild(el("text", { x: hxMid - 12, y: hyMid + 8, "font-size": "11.5", "font-weight": "700", fill: "var(--r-eco)", "text-anchor": "end" }, "丽香高速（全高速约1.2h）"));
+
+        // Segment 2: Huxiang Scenic Mountain Road (Curvy, ~2.1h from town to Baishuitai)
+        const mtnPts = [[100.04, 27.15], [100.06, 27.185], [100.135, 27.24], [100.155, 27.31], [100.135, 27.375], [100.09, 27.45], [100.04, 27.50]];
+        const mtnD = mtnPts.map(([lo, la], i) => (i === 0 ? "M" : "L") + proj(lo, la).join(",")).join(" ");
+        vp.appendChild(el("path", { d: mtnD, fill: "none", stroke: "var(--r-nw)", "stroke-width": "2.8", "stroke-dasharray": "6 4", "stroke-linecap": "round", opacity: "0.95", class: "route-flow" }));
+        const [mx, my] = proj(100.155, 27.31);
+        vp.appendChild(el("text", { x: mx + 12, y: my, "font-size": "11", "font-weight": "700", fill: "var(--r-nw)", "text-anchor": "start" }, "虎香盘山公路（15:15返 · 17:20前出山）"));
+
+        renderRegionalSpots(vp, "hutiaoxia", proj);
         svg.appendChild(vp);
         applyViewportTransform();
 
         document.getElementById("map-legend").innerHTML = `
-          <span class="legend-item"><span class="pill-dot" style="background:var(--r-xg)"></span>D3 古城/松赞林寺（3300m）</span>
-          <span class="legend-item"><span class="pill-dot" style="background:var(--r-eco)"></span>D4 纳帕海免费环湖</span>
-          <span class="legend-item"><span class="pill-dot" style="background:var(--primary)"></span>D4 下午动车直达大理跨年</span>
+          <span class="legend-item"><span class="pill-dot" style="background:var(--r-eco)"></span>丽香全高速（单程约1.2h）</span>
+          <span class="legend-item"><span class="pill-dot" style="background:var(--r-nw)"></span>虎香盘山精华段（弯多防暗冰）</span>
+          <span class="legend-item"><span class="pill-dot" style="background:var(--ny)"></span>终点白水台（15:15 准时返程）</span>
         `;
       }
 
@@ -2147,31 +2119,26 @@
         }
         const vp = el("g", { id: "map-viewport" });
 
-        // Cangshan 19 Peaks ridge
         const ridgePts = "36,34 148,34 166,110 156,195 178,290 198,375 182,455 36,455";
         vp.appendChild(el("polygon", { points: ridgePts, fill: "var(--mountain)", opacity: "0.55" }));
         vp.appendChild(el("path", { d: "M90,55 L112,135 L104,225 L125,320 L132,425", fill: "none", stroke: "var(--muted)", "stroke-width": "1.2", "stroke-dasharray": "3 3", opacity: "0.5" }));
-        vp.appendChild(el("text", { x: 86, y: 245, "font-size": "13", "font-weight": "700", fill: "var(--muted)", opacity: "0.75", transform: "rotate(-78 86 245)", "text-anchor": "middle" }, "苍 山 十 九 峰（海拔约4122m）"));
+        vp.appendChild(el("text", { x: 86, y: 245, "font-size": "13", "font-weight": "700", fill: "var(--muted)", opacity: "0.75", transform: "rotate(-78 86 245)", "text-anchor": "middle" }, "苍 山 十 九 峰（远眺不登山）"));
 
-        // Erhai Lake polygon
         const erhaiPts = ERHAI_POLY.map(([lo, la]) => proj(lo, la).join(",")).join(" ");
         vp.appendChild(el("polygon", { points: erhaiPts, fill: "var(--lake)", opacity: "0.48", stroke: "var(--river)", "stroke-width": "1.6", "stroke-linejoin": "round" }));
         vp.appendChild(el("text", { x: 350, y: 225, "font-size": "15", "font-weight": "700", fill: "var(--r-nw)", opacity: "0.8", "text-anchor": "middle" }, "洱 海"));
-        vp.appendChild(el("text", { x: 350, y: 244, "font-size": "11", fill: "var(--muted)", opacity: "0.85", "text-anchor": "middle" }, "🌅 1/1 清晨东面海上升日出"));
+        vp.appendChild(el("text", { x: 350, y: 244, "font-size": "11", fill: "var(--muted)", opacity: "0.85", "text-anchor": "middle" }, "🌅 1/1 早海西看日出 · 🌇 D6 下午海东看日落"));
 
-        // West Ecological Corridor North Section (emerald green, quiet section)
-        const westCorridor = [[100.195, 25.695], [100.19, 25.73], [100.18, 25.77], [100.165, 25.815], [100.13, 25.85]];
+        const westCorridor = [[100.195, 25.695], [100.19, 25.73], [100.18, 25.77], [100.165, 25.815]];
         const westD = westCorridor.map(([lo, la], i) => (i === 0 ? "M" : "L") + proj(lo, la).join(",")).join(" ");
         vp.appendChild(el("path", { d: westD, fill: "none", stroke: "var(--r-eco)", "stroke-width": "3.2", "stroke-linecap": "round", "stroke-linejoin": "round", opacity: "0.9" }));
-        vp.appendChild(el("text", { x: 262, y: 254, "font-size": "11", "font-weight": "700", fill: "var(--r-eco)", "text-anchor": "end" }, "生态廊道北段(清静骑行)"));
+        vp.appendChild(el("text", { x: 262, y: 254, "font-size": "11", "font-weight": "700", fill: "var(--r-eco)", "text-anchor": "end" }, "D5 生态廊道北段(骑行)"));
 
-        // East Ring Road (D6)
         const eastRoad = [[100.19, 25.91], [100.22, 25.86], [100.24, 25.81], [100.255, 25.74], [100.26, 25.67], [100.245, 25.59]];
         const eastD = eastRoad.map(([lo, la], i) => (i === 0 ? "M" : "L") + proj(lo, la).join(",")).join(" ");
         vp.appendChild(el("path", { d: eastD, fill: "none", stroke: "var(--r-nw)", "stroke-width": "2.8", "stroke-dasharray": "6 4", "stroke-linecap": "round", opacity: "0.9", class: "route-flow" }));
         vp.appendChild(el("text", { x: 428, y: 150, "font-size": "11", "font-weight": "700", fill: "var(--r-nw)", "text-anchor": "start" }, "D6 东岸环海看海鸥/日落"));
 
-        // Airport connector from Xiaguan/Haidong
         const airD = `M${proj(100.245, 25.59).join(",")} L${proj(100.315, 25.65).join(",")}`;
         vp.appendChild(el("path", { d: airD, fill: "none", stroke: "var(--ny)", "stroke-width": "2.2", "stroke-dasharray": "4 3", opacity: "0.85" }));
 
@@ -2182,7 +2149,7 @@
         document.getElementById("map-legend").innerHTML = `
           <span class="legend-item"><span class="pill-dot" style="background:var(--ny)"></span>D4跨年 / D5日出 / D7返蓉机场</span>
           <span class="legend-item"><span class="pill-dot" style="background:var(--r-eco)"></span>D5 生态廊道北段</span>
-          <span class="legend-item"><span class="pill-dot" style="background:var(--r-nw)"></span>D6 海东礁石日落线</span>
+          <span class="legend-item"><span class="pill-dot" style="background:var(--r-nw)"></span>D6 海东苍山日落线</span>
         `;
       }
 
@@ -2192,7 +2159,7 @@
         addMapDefs(svg);
         if (activeMapView === "overview") renderOverviewMap(svg);
         else if (activeMapView === "lijiang") renderLijiangMap(svg);
-        else if (activeMapView === "shangrila") renderShangrilaMap(svg);
+        else if (activeMapView === "hutiaoxia") renderHutiaoxiaMap(svg);
         else if (activeMapView === "dali") renderDaliMap(svg);
       }
 
@@ -2245,12 +2212,12 @@
         const maxH = 4680;
         return `
           <div>
-            <div class="info-block-title" style="margin-bottom:5px;">🏔 每日海拔阶梯（先高后低 · 后3天超轻松）</div>
+            <div class="info-block-title" style="margin-bottom:5px;">🏔 每日海拔阶梯（无香格里拉过夜 · 零过夜高反）</div>
             <div class="alt-strip">
               ${PLAN_DAYS.map((d, idx) => {
                 const hPx = Math.max(7, Math.round((d.altMax / maxH) * 28));
                 const isAct = activeDayIdx === idx;
-                const barColor = d.altMax >= 4000 ? "var(--ny)" : d.altMax >= 3000 ? "var(--r-xg)" : "var(--r-eco)";
+                const barColor = d.altMax >= 4000 ? "var(--ny)" : d.altMax >= 2600 ? "var(--r-xg)" : "var(--r-eco)";
                 return `
                   <button type="button" class="alt-step${isAct ? " active" : ""}" data-alt-idx="${idx}" title="${d.day} ${d.cityName} ${d.altLabel}">
                     <span class="alt-num">${d.altLabel}</span>
@@ -2279,32 +2246,34 @@
             <div class="detail-top">
               <span class="route-tag">
                 <span class="pill-dot" style="background:var(--ny)"></span>
-                极致错峰反走 · 7天6晚总览
+                3+3 黄金松弛版 · 7天6晚总览
               </span>
               <span>12/28 – 1/3</span>
             </div>
 
             <div class="spot-heading">
-              <h2>大理洱海日出跨年线</h2>
-              <span class="badge primary">低商业化精修</span>
+              <h2>丽江3晚 + 虎香自驾 + 大理3晚</h2>
+              <span class="badge primary">仅换1次酒店</span>
             </div>
 
-            <div class="transit-banner">✈ 贵阳飞丽江(周二雪山) → 🚄香格里拉(周三) → 🚄大理(跨年看日出) → ✈成都</div>
+            <div class="transit-banner">✈ 贵阳飞丽江(住3晚：D2虎香自驾+D3雪山) → 大理(住3晚：跨年看海) → ✈成都</div>
 
             ${buildAltStripHtml()}
 
             <div class="info-block">
-              <div class="info-block-title">为什么这套走法体验拉满？</div>
-              <p>① 最怕排队的玉龙雪山和香格里拉全压在<strong>周二、周三纯工作日</strong>，几乎包场！② 彻底绕开大研古城酒吧街、理想邦等商业重灾区，住进玉湖村/海边静谧小院；③ 12/31 降回舒适 1970m 在才村听涛跨年，1/1 早看 <strong>2027 第一场洱海日出</strong>！</p>
+              <div class="info-block-title">为什么这版是最终最优解？</div>
+              <p>① <strong>彻底轻松</strong>：6晚只换1次酒店，告别香格里拉低温和3300m过夜折腾；② <strong>高反更稳</strong>：D2先去低海拔虎跳峡/哈巴过渡满48小时，D3周三错峰再上4680m玉龙雪山；③ <strong>精准避坑</strong>：不去苍山与喜洲，海西看日出喂海鸥、海东鹿卧山看苍山日落，把所有最舒服的风景全留给你们！</p>
             </div>
 
             <div class="detail-nav">
-              <button id="start-d1" type="button" class="btn btn-square active">从 D1 (12/28) 开始浏览 →</button>
-              <button id="jump-ny" type="button" class="btn btn-square ny-highlight">看 12/31 跨年 & 1/1 日出</button>
+              <button id="start-d1" type="button" class="btn btn-square active">从 D1 (12/28) 开始 →</button>
+              <button id="jump-ht" type="button" class="btn btn-square">看 D2 虎香自驾路书</button>
+              <button id="jump-ny" type="button" class="btn btn-square ny-highlight">看 12/31 跨年</button>
             </div>
           `;
           bindAltStrip(card);
           document.getElementById("start-d1").addEventListener("click", () => selectDay(0));
+          document.getElementById("jump-ht").addEventListener("click", () => selectDay(1));
           document.getElementById("jump-ny").addEventListener("click", () => selectDay(3));
         } else {
           const d = PLAN_DAYS[activeDayIdx];
@@ -2367,7 +2336,7 @@
         document.getElementById("list-tab-days").classList.toggle("active", listTab === "days");
 
         const showSpots = isRegional && listTab === "spots";
-        const viewNames = { lijiang: "丽江·雪山古村", shangrila: "香格里拉", dali: "大理·洱海" };
+        const viewNames = { lijiang: "丽江·雪山古村", hutiaoxia: "虎香公路自驾", dali: "大理·洱海" };
         document.getElementById("list-title").textContent = showSpots
           ? `${viewNames[activeMapView]}精细景点 (${(REGIONAL_SPOTS[activeMapView] || []).length})`
           : "7日行程速览";
