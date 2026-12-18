@@ -669,6 +669,73 @@
     }
 
     /* Bottom Sections */
+    .hotels-card {
+      padding: 15px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .hotels-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 11px;
+    }
+
+    @media (min-width: 820px) {
+      .hotels-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+
+    .hotel-box {
+      padding: 12px;
+      border-radius: 11px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .hotel-box-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .hotel-name {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.35;
+    }
+
+    .hotel-meta {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .hotel-addr {
+      font-size: 12px;
+      color: var(--text);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 8px;
+      line-height: 1.45;
+      word-break: break-all;
+    }
+
+    .hotel-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: auto;
+      padding-top: 2px;
+    }
+
     .bottom-2col {
       display: grid;
       grid-template-columns: 1fr;
@@ -879,7 +946,7 @@
           彩云之南 · 12/28–1/3 海东·海西·丽江慢度假攻略
           <span class="badge primary">高铁进·直飞出 · 完美海拔阶梯</span>
         </h1>
-        <p>情侣两人 · 贵阳🚄大理海东(2晚) → 海西(2晚跨年日出) → 丽江(2晚·4680m雪山) → 丽江✈成都</p>
+        <p>情侣两人 · 贵阳🚄文笔村海东(2晚) → 龙龛海西(2晚跨年日出) → 白沙丽江(2晚·4680m雪山) → 丽江✈成都</p>
       </div>
       <div>
         <button id="theme-toggle" type="button" class="btn">切换深色主题</button>
@@ -938,13 +1005,25 @@
       </aside>
     </main>
 
+    <!-- Booked Hotels Quick Reference -->
+    <section class="card hotels-card" aria-label="已订酒店信息">
+      <div class="packing-header">
+        <div>
+          <h3 style="margin:0;font-size:15px;font-weight:700;">🏨 已订 6 晚酒店总览（一键复制导航地址）</h3>
+          <p style="margin:2px 0 0;font-size:12px;color:var(--muted);">3 家酒店已全部锁定：海东文笔村(2晚) → 海西龙龛(2晚跨年) → 丽江白沙(2晚看雪山)</p>
+        </div>
+        <span class="badge primary">6 晚已预订</span>
+      </div>
+      <div id="booked-hotels" class="hotels-grid"></div>
+    </section>
+
     <!-- Bottom Checklist & Budget -->
     <section class="bottom-2col" aria-label="抢票清单与预算参考">
       <div class="card tip-card">
         <h3>
           <span>📋 出行前抢票与订房清单</span>
           <span style="display:inline-flex;align-items:center;gap:8px;">
-            <span id="check-progress" style="font-size:12px;color:var(--muted);font-weight:500;">0 / 6</span>
+            <span id="check-progress" style="font-size:12px;color:var(--muted);font-weight:500;">已完成 3 / 7</span>
             <button id="reset-checks" type="button" class="btn btn-square" style="font-size:12px;padding:2px 8px;">重置</button>
           </span>
         </h3>
@@ -958,7 +1037,7 @@
         </h3>
         <div class="budget-total">
           <span>双人总预算（含高铁+丽江返程直飞）</span>
-          <span style="color:var(--primary);">¥7,200 – ¥10,000 / 两人</span>
+          <span style="color:var(--primary);">¥6,500 – ¥9,000 / 两人</span>
         </div>
         <div class="budget-rows">
           <div class="budget-box">
@@ -966,8 +1045,8 @@
             <div class="meta-val">¥2,500 – 3,400</div>
           </div>
           <div class="budget-box">
-            <div class="meta-label">6晚品质民宿</div>
-            <div class="meta-val">¥2,500 – 3,700</div>
+            <div class="meta-label">6晚已订酒店</div>
+            <div class="meta-val">¥1,800 – 2,600</div>
           </div>
           <div class="budget-box">
             <div class="meta-label">门票餐饮打车</div>
@@ -1002,8 +1081,47 @@
   <script>
     (function () {
       const SVG_NS = "http://www.w3.org/2000/svg";
-      const CHECK_STORAGE_KEY = "yn_ny_checklist_v6";
+      const CHECK_STORAGE_KEY = "yn_ny_checklist_v7";
       const PACK_STORAGE_KEY = "yn_ny_packing_v1";
+
+      const BOOKED_HOTELS = [
+        {
+          id: "bh_haidong",
+          dates: "12/28 周一 – 12/30 周三 · 2晚",
+          zone: "大理海东 · 文笔村",
+          color: "var(--r-warn)",
+          name: "大理良祝文笔日落海景酒店（洱海店）",
+          address: "大理市海东镇文笔村4组16号（榕海风味园菜馆旁）",
+          roomMeta: "大床 · 最早 14:00 入住 · 距大理高铁站打车约 25–30min",
+          note: "出发前联系酒店问连住 2 晚是否送免费接站，以及车能否直达门口；旁边即「榕海风味园菜馆」。",
+          mapView: "haidong",
+          spotId: "hd_wenbi"
+        },
+        {
+          id: "bh_haixi",
+          dates: "12/30 周三 – 1/1 周五 · 2晚跨年",
+          zone: "大理海西 · 龙龛码头",
+          color: "var(--r-eco)",
+          name: "大理可以居·高端美墅（龙龛码头店）",
+          address: "大理市环海西路龙龛村1组56号（近大理古城,近心邸咖啡）",
+          roomMeta: "大床 · 最早 12:00 入住 · 紧邻环海西路打车直达 · 步行 3–5min 看 1/1 日出",
+          note: "12/30 中午从文笔村退房打车约 40–45min 无缝入住；备注优先安排二楼以上背离马路安静房。",
+          mapView: "haixi",
+          spotId: "hx_longkan"
+        },
+        {
+          id: "bh_lijiang",
+          dates: "1/1 周五 – 1/3 周日 · 2晚",
+          zone: "丽江 · 白沙古镇北门外",
+          color: "var(--ny)",
+          name: "辰曦·雪山观景别苑（白沙古镇店）",
+          address: "玉龙纳西族自治县新尚段与010乡道交叉口西460米",
+          roomMeta: "180度露台雪山观景大床 · 38–40㎡ · 地暖已开 · 无早餐 · 1/1 10:00 后提前入住 / 1/3 12:00 前退房",
+          note: "含白沙古镇北门行李接送+免费停车充电；距雪山仅 20–25min；⚠️ 无早餐，D5 晚买好次日干粮+氧气瓶！",
+          mapView: "lijiang",
+          spotId: "lj_baisha"
+        }
+      ];
 
       // Chronological view tabs matching Haidong -> Haixi -> Lijiang
       const MAP_VIEWS = [
@@ -1039,17 +1157,17 @@
           date: "12/28",
           weekday: "周一",
           mapView: "haidong",
-          altMax: 1970,
-          altLabel: "1970m",
-          title: "贵阳高铁进大理 · 直奔海东看日落",
-          cityName: "大理 · 海东",
-          transit: "🚄 高铁 贵阳北 → 大理站（约4.5–5h）+ 打车25–40min直奔海东",
+          altMax: 2020,
+          altLabel: "2020m",
+          title: "贵阳高铁进大理 · 入住文笔村半山海景",
+          cityName: "大理 · 海东文笔村",
+          transit: "🚄 高铁 贵阳北 → 大理站（约4.5–5h）+ 打车25–30min赴文笔村",
           morning: "早上从贵阳北乘高铁一路向西抵大理站（班次多、高铁带护肤品不限液体超省心）。",
-          afternoon: "出站打车直奔海东一线海景房（文笔村半山 / 挖色临海 / 双廊静谧露台，周一抄底价连住 2 晚），泡阳台晒太阳喝茶。",
-          evening: "16:30–18:10 在露台顺光正面看第一场苍山十九峰金色日落，海东吃鲜嫩木瓜酸辣鱼。",
-          hotel: "海东一线海景房（文笔村半山/挖色/双廊外围，连住2晚）",
-          food: "海东木瓜酸辣鱼、黄焖鸡、手冲拿铁",
-          tip: "大理高铁站在海东南侧，直接去海东完全不进市区不堵车；周一海景房性价比极高！",
+          afternoon: "14:00 后入住【大理良祝文笔日落海景酒店（洱海店）】大床房，泡在文笔村半山海景阳台晒太阳喝茶。",
+          evening: "16:30–18:10 顺光正面看第一场苍山十九峰金色日落，晚饭就在酒店旁的「榕海风味园菜馆」或海东吃鲜嫩酸辣鱼。",
+          hotel: "【已订第1晚】大理良祝文笔日落海景酒店（洱海店）· 大理市海东镇文笔村4组16号（榕海风味园菜馆旁）",
+          food: "榕海风味园本地菜、海东木瓜酸辣鱼、手冲拿铁",
+          tip: "出发前记得问酒店：连住 2 晚是否送大理高铁站免费接站，以及网约车能否直接开到酒店门口！",
           defaultSpot: "hd_wenbi"
         },
         {
@@ -1058,16 +1176,16 @@
           weekday: "周二",
           mapView: "haidong",
           altMax: 2020,
-          altLabel: "1970m",
+          altLabel: "2020m",
           title: "纯工作日包场海东 · 鹿卧山与海鸥",
           cityName: "大理 · 海东",
-          transit: "🚗 仅在海东：包半天车 / 打车沿环海东路随走随停",
+          transit: "🚗 仅在海东：包半天车(约¥250–350) / 打车沿环海东路随走随停",
           morning: "周二工作日几乎包场！自然醒后去双廊安静临海露台喝咖啡看苍山（不逛主商业街），再去挖色/小普陀岸边喂漫天红嘴鸥。",
           afternoon: "打卡原生态礁石海崖「鹿卧山」与通海「文笔村彩虹公路」（时间充裕随缘加金梭岛），守候第二场苍山金色晚霞。",
-          evening: "在挖色本地渔村餐馆吃海东酸辣鱼与雕梅小排，回海景房享受清静洱海夜色。",
-          hotel: "海东一线海景房（续住第2晚）",
+          evening: "在挖色本地渔村餐馆吃海东酸辣鱼与雕梅小排，回文笔村良祝酒店享受清静洱海夜色。",
+          hotel: "【已订续住第2晚】大理良祝文笔日落海景酒店（洱海店）· 文笔村4组16号",
           food: "挖色渔村酸辣鱼、雕梅小排、老奶洋芋",
-          tip: "海东菜单里标 ⭐ 的都是高颜值低商业化点位，不想跑太多就挑 2 个慢逛，其余时间露台躺看大海。",
+          tip: "若打车去鹿卧山/挖色等非镇中心路段，记得提前加好去程师傅微信约好返程时间；懒得等车也可包半天车。",
           defaultSpot: "hd_luwoshan"
         },
         {
@@ -1077,15 +1195,15 @@
           mapView: "haixi",
           altMax: 1970,
           altLabel: "1970m",
-          title: "跨海移步海西小院 · 龙龛红水杉",
-          cityName: "海东 → 大理海西",
-          transit: "🚕 上午睡醒打车跨海移步海西（约40–50min）",
-          morning: "在海东睡到自然醒退房，打车跨海入住海西临海小院（才村码头或龙龛北侧下鸡邑，连住 2 晚）。",
-          afternoon: "只在海西活动——步行或骑车逛龙龛码头看冬季焦糖红水杉与成群红嘴鸥。",
-          evening: "去大理古城南门偏巷（玉洱路/博爱路）避开商业主街，吃地道白族酸辣鱼或野生菌土鸡火锅。",
-          hotel: "才村码头 / 龙龛北侧临海静谧小院（连住2晚）",
-          food: "白族酸辣鱼、野生菌土鸡火锅、烤饵块",
-          tip: "先海东再海西，正好把跨年夜和 1/1 清晨最美的洱海日出留在出门就到的海西！",
+          title: "跨海入住龙龛可以居 · 红水杉与海鸥",
+          cityName: "文笔村 → 龙龛海西",
+          transit: "🚕 中午文笔村退房打车跨海至龙龛（约40–45min · 12:00可入住）",
+          morning: "在文笔村睡到自然醒退房，打车跨海直接入住【大理可以居·高端美墅（龙龛码头店）】（最早 12:00 可办入住，紧邻环海西路打车直达）。",
+          afternoon: "只在海西活动——放好行李步行 3–5 分钟就到龙龛码头，看冬季焦糖红水杉、成群红嘴鸥与心邸咖啡周边。",
+          evening: "步行就能吃椿柠餐厅/滇觅·白族融合菜，或打车 10 分钟去古城偏巷（玉洱路/博爱路）吃白族酸辣鱼与野生菌火锅。",
+          hotel: "【已订第1晚】大理可以居·高端美墅（龙龛码头店）· 环海西路龙龛村1组56号（近心邸咖啡）",
+          food: "椿柠/滇觅云南菜、白族酸辣鱼、野生菌土鸡火锅",
+          tip: "记得给酒店备注优先安排「二楼以上、背离环海西路一侧」的安静大床房，睡眠体验更稳。",
           defaultSpot: "hx_longkan"
         },
         {
@@ -1096,13 +1214,13 @@
           mapView: "haixi",
           altMax: 1970,
           altLabel: "1970m",
-          title: "海西随心慢逛 · 安静洱海露台跨年",
-          cityName: "大理 · 海西",
-          transit: "🚲 仅在海西：早市步行 + 生态廊道北段骑行（0 跨海奔波）",
-          morning: "睡醒逛北门菜市场/龙龛早市喝稀豆粉吃油条买草莓，随后骑行生态廊道北段（才村 → 廊桥 → 海舌外围，人少景阔）。",
-          afternoon: "看心情从海西菜单任选 1 处（如阳南溪湿地、三塔外围拍照或凤阳邑茶马古道喝茶），其余时间小院晒太阳发呆。",
-          evening: "吃顿热乎白族土八碗，回临海小院露台喝热红酒听洱海涛声看苍山星空，浪漫安静迎接 2027！",
-          hotel: "才村 / 龙龛北侧临海静谧小院（续住第2晚）",
+          title: "海西随心慢逛 · 龙龛安静露台跨年",
+          cityName: "大理 · 海西龙龛",
+          transit: "🚲 仅在海西：早市 + 龙龛→才村→廊桥生态廊道北段骑行",
+          morning: "睡醒打车逛北门菜市场/龙龛早市喝稀豆粉吃油条买草莓，随后从龙龛沿生态廊道向北骑行（才村 → 廊桥 → 海舌外围，人少景阔）。",
+          afternoon: "看心情从海西菜单任选 1 处（如阳南溪湿地、三塔外围拍照或凤阳邑茶马古道喝茶），其余时间在美墅露台晒太阳发呆。",
+          evening: "在龙龛周边吃顿热乎白族土八碗，回可以居美墅喝热红酒听洱海微风看苍山星空，浪漫安静迎接 2027！",
+          hotel: "【已订续住第2晚】大理可以居·高端美墅（龙龛码头店）· 环海西路龙龛村1组56号",
           food: "稀豆粉油条、白族土八碗、现烤乳扇、热红酒",
           tip: "可在右侧「海西逛吃菜单」里点看所有 ⭐推荐 与 ○随缘 地点，完全按当天体力决定去不去！",
           defaultSpot: "hx_caicun"
@@ -1115,16 +1233,16 @@
           mapView: "lijiang",
           altMax: 2450,
           altLabel: "2450m",
-          title: "2027 第一场洱海日出 · 动车赴丽江",
-          cityName: "大理 → 丽江",
-          transit: "🚶 07:45 龙龛看日出 + 🚄 中午动车 大理 → 丽江（约1.5h）",
-          morning: "新年最高光！清晨 07:45 在龙龛码头/才村海边看 2027 第一场苍山洱海日出与红嘴鸥，回房吃早饭补觉退房。",
-          afternoon: "中午乘 1.5h 动车赴丽江（避开 1/1 上午雪山人潮），入住束河古镇（或白沙外围/玉湖村，连住 2 晚），去白沙古镇喝雪山咖啡。",
-          evening: "吃热腾腾纳西腊排骨火锅，在丽江市区药店/超市买好氧气瓶（¥15–25/瓶），早睡为明日 4680m 大索道蓄力。",
-          hotel: "束河古镇（吃逛打车方便）或 白沙外围/玉湖村（连住2晚）",
-          food: "纳西腊排骨火锅、鸡豆凉粉、雪山手冲咖啡",
-          tip: "前 4 天在大理缓冲已非常充分，今明两晚住束河只需注意保暖与早睡，高反概率极低！",
-          defaultSpot: "lj_shuhe"
+          title: "2027 第一场洱海日出 · 动车赴丽江白沙",
+          cityName: "龙龛 → 丽江白沙",
+          transit: "🚶 07:45 步行5min龙龛看日出 + 🚄 中午动车 大理→丽江(1.5h) + 打车35–40min赴白沙",
+          morning: "新年最高光！清晨 07:35 从可以居步行 3–5 分钟到龙龛码头看 2027 第一场洱海日出与红嘴鸥，回房吃早饭补觉、退房去大理站。",
+          afternoon: "中午乘 1.5h 动车赴丽江，打车入住【辰曦·雪山观景别苑（白沙古镇店）】180°露台雪山大床（已享 10:00 提前入住、地暖已开），步行 5 分钟逛白沙古镇喝雪山咖啡。",
+          evening: "吃热腾腾纳西腊排骨火锅；⚠️ 酒店不含早餐，务必在白沙买好明早面包/牛奶/巧克力干粮 + 氧气瓶（¥15–25/瓶）并早睡！",
+          hotel: "【已订第1晚】辰曦·雪山观景别苑（白沙古镇店）· 玉龙县新尚段与010乡道交叉口西460米（无早·地暖已开）",
+          food: "纳西腊排骨火锅、鸡豆凉粉、白沙雪山手冲咖啡",
+          tip: "含白沙古镇北门行李接送；从海西低海拔睡足 4 晚再到白沙（地暖已开），今晚暖和睡好，高反概率极低！",
+          defaultSpot: "lj_baisha"
         },
         {
           day: "D6",
@@ -1133,15 +1251,15 @@
           mapView: "lijiang",
           altMax: 4680,
           altLabel: "4680m*",
-          title: "玉龙雪山 4680m 大索道 + 蓝月谷",
-          cityName: "丽江",
-          transit: "🚐 约车 / 雪山专线赴东巴谷 & 甘海子（约45min）",
-          morning: "已在云南缓冲满 5 天，状态最佳！早起随缘在东巴谷/甘海子看日照金山，乘冰川公园 4680m 大索道登顶看万年冰川。",
-          afternoon: "下山漫步晴天蒂芙尼蓝的蓝月谷（沿木栈道往下走最出片），轻松回束河喝茶歇脚（时间充裕可顺路逛玉湖村龙女湖）。",
-          evening: "吃纳西黑山羊火锅或纳西烤鱼，整理行李（未用完氧气瓶留在酒店，切勿带上明天飞机）。",
-          hotel: "束河古镇 / 白沙外围（续住第2晚）",
+          title: "白沙露台蹲日照金山 · 4680m大索道+蓝月谷",
+          cityName: "丽江 · 白沙 & 雪山",
+          transit: "🚐 从白沙出发约车/雪山专线赴东巴谷 & 甘海子（仅约20–25min！）",
+          morning: "早起先在房间 180° 雪山露台看一眼晨光，吃完昨晚备好的早餐干粮（切勿空腹上山！），从白沙打车约 25 分钟直达雪山，乘冰川公园 4680m 大索道登顶。",
+          afternoon: "下山漫步晴天蒂芙尼蓝的蓝月谷（沿木栈道往下走最出片），轻松回白沙别苑歇脚（时间充裕可顺路打车 15min 逛玉湖村或 10min 去束河）。",
+          evening: "吃纳西黑山羊火锅或纳西烤鱼，回地暖房泡澡整理行李（未用完氧气瓶留在酒店，切勿带上明天飞机）。",
+          hotel: "【已订续住第2晚】辰曦·雪山观景别苑（白沙古镇店）· 新尚段与010乡道交叉口西460米",
           food: "黑山羊火锅、纳西烤鱼、水性杨花汤",
-          tip: "⚠️ 1/2 为周六假期，4680m 大索道票需提前设闹钟抢（或提前订好含索道名额的商务小车接送）。",
+          tip: "住白沙去玉龙雪山比住大研近 20 分钟！⚠️ 1/2 为周六假期，4680m 大索道票需提前定闹钟抢。",
           defaultSpot: "lj_glacier"
         },
         {
@@ -1152,14 +1270,14 @@
           altMax: 2400,
           altLabel: "返蓉",
           title: "忠义早市买鲜花饼 · 丽江直飞回成都",
-          cityName: "丽江 → 成都",
-          transit: "🚕 打车40min赴机场 + ✈ 直飞 丽江三义 → 成都（约1.5h，航班极密）",
-          morning: "睡到自然醒，去本地烟火气「忠义市场」吃地道早点，买现烤玫瑰鲜花饼、高原草莓/车厘子与干菌菇伴手礼。",
-          afternoon: "提前约车赴丽江三义国际机场，乘下午直飞航班返回成都（丽江→成都航班远多于大理，时间选择极自由）。",
+          cityName: "丽江白沙 → 成都",
+          transit: "🚕 白沙打车25–30min赴忠义市场 → 35–40min赴机场 + ✈ 丽江三义直飞成都（约1.5h）",
+          morning: "12:00 前从辰曦别苑退房，打车约 25–30 分钟赴丽江古城南门「忠义市场」吃地道早午饭，买现烤玫瑰鲜花饼、高原草莓/车厘子与干菌菇伴手礼。",
+          afternoon: "提前约车从忠义市场出发（约 35–40 分钟）赴丽江三义国际机场，乘下午直飞航班返回成都（丽江→成都航班极密）。",
           evening: "晚上稳稳落地成都，结束完美海拔阶梯、高铁进直飞出的 7天6晚 云南跨年之旅！",
           hotel: "回到成都温馨的家",
           food: "忠义市场鲜水果、现烤玫瑰鲜花饼、鸡豆凉粉",
-          tip: "元旦返程提前 1.5–2 小时到机场值机；充电宝与相机电池随身带，鲜花饼建议手提上机。",
+          tip: "从白沙经忠义市场去机场比大研多留 20 分钟车程；提前 1.5–2 小时到机场值机，充电宝与相机电池随身带。",
           defaultSpot: "lj_airport"
         }
       ];
@@ -1233,19 +1351,19 @@
           },
           {
             id: "hd_wenbi",
-            name: "文笔村彩虹公路 & 半山海景",
+            name: "文笔村 · 良祝日落海景酒店",
             lon: 100.262,
             lat: 25.672,
             offset: [14, -6, "start"],
             role: "ny",
-            badge: "⭐ D1日落&住宿优选",
+            badge: "🏨 D1–D2已订住宿",
             color: "var(--ny)",
             alt: "2020m",
-            when: "D1–D2 住宿优选 · 16:30–18:10 日落",
-            stay: "住 2 晚 / 1 小时",
-            transit: "距大理高铁站打车约 25–30min",
-            highlights: ["正对苍山金色日落", "通向洱海的坡道公路", "商业化低极安静"],
-            tip: "D1 下高铁打车半小时就能直接躺进文笔村半山海景房，下午刚好在露台看第一场苍山夕阳！"
+            when: "12/28–12/30 连住 2 晚（14:00 后入住）",
+            stay: "已订 2 晚",
+            transit: "大理市海东镇文笔村4组16号（榕海风味园菜馆旁）· 距高铁站约 25–30min",
+            highlights: ["大理良祝文笔日落海景酒店", "正对苍山金色日落", "旁有榕海风味园菜馆"],
+            tip: "出发前致电酒店确认：① 连住 2 晚是否送免费接大理高铁站；② 网约车能否直达门口。退房日 12/30 打车赴龙龛约 40–45min。"
           },
           {
             id: "hd_xingsheng",
@@ -1304,15 +1422,15 @@
             lon: 100.192,
             lat: 25.732,
             offset: [14, -4, "start"],
-            role: "ny",
-            badge: "⭐ 跨年住宿",
-            color: "var(--ny)",
+            role: "featured",
+            badge: "⭐ 骑行绿道",
+            color: "var(--r-eco)",
             alt: "1968m",
-            when: "D3–D4 连住 2 晚 · 跨年主场",
-            stay: "住 2 晚",
-            transit: "D3 从海东打车跨海约 40–50min",
-            highlights: ["安静无酒吧喧嚣", "露台喝热红酒跨年", "下楼即看 1/1 日出"],
-            tip: "D3–D4 最推荐住才村或龙龛北侧下鸡邑！晚上非常静谧，跨年夜在露台听涛声看苍山星空。"
+            when: "D4 上午从龙龛酒店向北骑行途经",
+            stay: "1 小时",
+            transit: "从龙龛可以居沿生态廊道向北骑行约 8–10min",
+            highlights: ["生态廊道安静海湾", "连着廊桥&海舌绿道", "无商业喧嚣"],
+            tip: "D4 上午从龙龛酒店门口扫单车，沿着才村、下鸡邑一路向北骑到廊桥与海舌外围，人少景阔非常自由。"
           },
           {
             id: "hx_santa",
@@ -1348,19 +1466,19 @@
           },
           {
             id: "hx_longkan",
-            name: "龙龛码头（红水杉 & 日出）",
+            name: "龙龛码头 · 可以居高端美墅",
             lon: 100.196,
             lat: 25.695,
             offset: [14, 4, "start"],
             role: "ny",
-            badge: "⭐ 1/1日出必去",
+            badge: "🏨 D3–D4跨年已订",
             color: "var(--ny)",
             alt: "1968m",
-            when: "D3 下午喂鸥 · D5 1/1 07:45 看日出",
-            stay: "1.5–2 小时",
-            transit: "才村沿廊道向南步行/骑行 10min",
-            highlights: ["2027 第一场洱海日出", "焦糖红水杉林", "成群红嘴鸥"],
-            tip: "海西贴着苍山，上午顺光最美！1/1 早 07:30 走过来在水杉岸边占位，太阳从海对岸升起洒满红嘴鸥。"
+            when: "12/30–1/1 连住 2 晚（12:00 可入住）",
+            stay: "已订 2 晚",
+            transit: "大理市环海西路龙龛村1组56号（近心邸咖啡）· 紧邻环海西路打车直达",
+            highlights: ["大理可以居·高端美墅", "步行 3–5min 看 1/1 日出", "周边椿柠/滇觅/心邸咖啡"],
+            tip: "D3 中午从文笔村打车约 40–45min 无缝入住！备注优先「二楼以上背离环海西路安静房」。1/1 早 07:35 步行 3–5 分钟到码头红杉看新年第一场日出。"
           },
           {
             id: "hx_oldtown",
@@ -1457,9 +1575,9 @@
             alt: "3100m",
             when: "D6 清晨随缘看日照金山",
             stay: "30–40 分钟",
-            transit: "束河/白沙打车约 45min",
+            transit: "从白沙辰曦别苑打车仅约 20–25min",
             highlights: ["玉龙雪山日照金山", "雪山草甸", "换乘中心"],
-            tip: "1月初日出约 07:55–08:10，前晚看天气晴朗就早起蹲日出再无缝接大索道。"
+            tip: "1月初日出约 07:55–08:10，亦可先在酒店 180° 露台看天气晴朗再出发直奔甘海子乘大索道。"
           },
           {
             id: "lj_dongba",
@@ -1473,9 +1591,9 @@
             alt: "2680m",
             when: "D6 早起日照金山优选机位",
             stay: "30 分钟",
-            transit: "束河去雪山顺路（约30min）",
+            transit: "白沙去雪山顺路（仅约 15–20min）",
             highlights: ["免费湖面倒影机位", "十三峰全景"],
-            tip: "不用进山就能拍到十三峰全景+湖面倒影，赶早去雪山前顺路停一下即可。"
+            tip: "不用进山就能拍到十三峰全景+湖面倒影，从白沙赶早去雪山前顺路停一下即可。"
           },
           {
             id: "lj_yuhu",
@@ -1487,27 +1605,27 @@
             badge: "○ D5/D6备选",
             color: "var(--r-eco)",
             alt: "2700m",
-            when: "D5/D6 下午慢逛 / 备选住宿",
+            when: "D5/D6 下午慢逛",
             stay: "1.5 小时",
-            transit: "距白沙打车约 15min",
+            transit: "距白沙辰曦别苑打车仅约 12–15min",
             highlights: ["纳西原生态石头屋", "龙女湖雪山倒影", "低商业化"],
-            tip: "非常清静的雪山石头村，适合有空时和白沙古镇一起顺路逛逛喝茶。"
+            tip: "非常清静的雪山石头村，就住在白沙旁边，有空下午顺路打车 15 分钟过来喝茶很惬意。"
           },
           {
             id: "lj_baisha",
-            name: "白沙古镇外围",
+            name: "白沙古镇 · 辰曦雪山别苑",
             lon: 100.21,
             lat: 26.955,
             offset: [14, 4, "start"],
-            role: "featured",
-            badge: "⭐ D5慢逛",
-            color: "var(--r-nw)",
+            role: "ny",
+            badge: "🏨 D5–D6已订住宿",
+            color: "var(--ny)",
             alt: "2450m",
-            when: "D5 下午雪山咖啡 / 住宿备选",
-            stay: "1.5–2 小时",
-            transit: "距束河打车约 15min",
-            highlights: ["二楼雪山露台咖啡", "抬头见巨大雪山", "傍晚清静"],
-            tip: "D5 动车到丽江后首选去处！下午太阳斜照雪山时找个二楼露台喝热美式非常放松。"
+            when: "1/1–1/3 连住 2 晚（10:00 后提前入住）",
+            stay: "已订 2 晚",
+            transit: "玉龙县新尚段与010乡道交叉口西460米 · 距高铁站 35–40min / 赴雪山 20–25min",
+            highlights: ["180°露台雪山大床(38–40㎡)", "地暖已开+北门行李接送", "⚠️ 无早餐需自备干粮"],
+            tip: "步行 5 分钟逛白沙古镇喝雪山咖啡；去玉龙雪山比大研近 20 分钟！⚠️ 房费不含早，D5 晚务必在古镇买好次日早点干粮+氧气瓶，1/3 12:00 前离店。"
           },
           {
             id: "lj_shuhe",
@@ -1515,15 +1633,15 @@
             lon: 100.20,
             lat: 26.915,
             offset: [-14, 4, "end"],
-            role: "featured",
-            badge: "⭐ 住宿主选",
+            role: "spot",
+            badge: "○ 顺路逛吃",
             color: "var(--r-nw)",
             alt: "2420m",
-            when: "D5–D6 连住 2 晚",
-            stay: "住宿主选",
-            transit: "距高铁站约 25min，距机场约 45min",
+            when: "D5/D6 晚上吃饭或下午茶",
+            stay: "1.5 小时",
+            transit: "距白沙辰曦别苑打车约 10–12min",
             highlights: ["九鼎龙潭清泉", "安静好打车", "腊排骨/黑山羊火锅"],
-            tip: "综合最省心！比大研古城安静得多，吃喝买氧气瓶、打车去雪山和机场都很方便。"
+            tip: "距白沙酒店打车只要十来分钟，晚上想换换口味吃腊排骨、黑山羊火锅或逛小桥流水，打车过来很方便。"
           },
           {
             id: "lj_zhongyi",
@@ -1535,11 +1653,11 @@
             badge: "⭐ D7早市扫货",
             color: "var(--r-warn)",
             alt: "2400m",
-            when: "D7 上午返程前买伴手礼",
+            when: "D7 退房后返程前买伴手礼",
             stay: "1–1.5 小时",
-            transit: "紧邻丽江古城南门，打车赴机场顺路",
+            transit: "白沙打车约 25–30min 至南门忠义市场，再赴机场约 35–40min",
             highlights: ["本地早点鸡豆凉粉", "便宜高原草莓/车厘子", "现烤玫瑰鲜花饼"],
-            tip: "极具本地烟火气的菜市场，D7 睡醒来吃早饭并采购伴手礼，买完直接去机场！"
+            tip: "极具本地烟火气的菜市场，D7 从白沙退房过来吃早午饭并采购伴手礼，买完顺路去机场！"
           },
           {
             id: "lj_station",
@@ -1553,9 +1671,9 @@
             alt: "2380m",
             when: "D5 中午大理动车抵达（1.5h）",
             stay: "交通枢纽",
-            transit: "距束河打车约 25–30min",
+            transit: "距白沙辰曦别苑打车约 35–40min",
             highlights: ["大丽动车到达站", "1.5h 轻松直达"],
-            tip: "1/1 上午在大理看完日出吃好早饭，中午从容坐 1.5h 动车到这里进古镇。"
+            tip: "1/1 上午在龙龛看完日出吃好早饭，中午从容坐 1.5h 动车到这里，出站直接打车赴白沙。"
           },
           {
             id: "lj_airport",
@@ -1569,9 +1687,9 @@
             alt: "2240m",
             when: "D7 1/3 下午直飞回成都",
             stay: "返程离滇",
-            transit: "距束河/古城打车约 40min",
+            transit: "距白沙打车直达约 55–60min（经忠义市场分段更顺）",
             highlights: ["直飞成都约 1.5h", "航班密度远高于大理"],
-            tip: "提前 1.5–2 小时到机场值机；充电宝/相机电池随身带，未用完氧气瓶留酒店勿带上飞机。"
+            tip: "从白沙出发注意比住大研古城多留 20 分钟车程！提前 1.5–2 小时值机，充电宝/相机电池随身带，氧气瓶留酒店。"
           }
         ]
       };
@@ -1580,9 +1698,10 @@
         { id: "c1", text: "12306 买 12/28 贵阳北 → 大理 高铁票（约4.5–5h，班次密超稳！）" },
         { id: "c2", text: "锁定 1/3 下午 丽江三义 → 成都 返程直飞机票（元旦返程高峰尽早订）" },
         { id: "c3", text: "提前设闹钟抢 1/2（周六）玉龙雪山冰川公园 4680m 大索道票（重要！）" },
-        { id: "c4", text: "预订 12/28–29 大理海东一线海景房 2 晚（文笔村/挖色/双廊露台，周一抄底价）" },
-        { id: "c5", text: "预订 12/30–31 大理海西临海小院 2 晚（才村/龙龛北侧，方便 1/1 早看日出）" },
-        { id: "c6", text: "预订 1/1–2 丽江连住 2 晚（束河或白沙外围）+ 买 1/1 中午大理→丽江动车票" }
+        { id: "c4", text: "12306 买 1/1 中午 大理 → 丽江 动车票（1.5h，上午先在龙龛看 07:45 日出）" },
+        { id: "c5", defaultDone: true, text: "✅ 已订海东 2 晚：大理良祝文笔日落海景酒店（出发前问接站 & 车直达门口）" },
+        { id: "c6", defaultDone: true, text: "✅ 已订海西 2 晚：大理可以居·高端美墅（备注二楼以上背离马路安静房）" },
+        { id: "c7", defaultDone: true, text: "✅ 已订丽江 2 晚：辰曦·雪山观景别苑白沙店（无早·D5晚买次日早餐+氧气瓶）" }
       ];
 
       const PACKING_GROUPS = [
@@ -1657,7 +1776,14 @@
 
       let checklistState = {};
       try {
-        checklistState = JSON.parse(localStorage.getItem(CHECK_STORAGE_KEY) || "{}");
+        const raw = localStorage.getItem(CHECK_STORAGE_KEY);
+        if (raw) {
+          checklistState = JSON.parse(raw);
+        } else {
+          CHECKLIST_ITEMS.forEach((it) => {
+            if (it.defaultDone) checklistState[it.id] = true;
+          });
+        }
       } catch (e) { checklistState = {}; }
 
       let packingState = {};
@@ -1910,9 +2036,9 @@
 
         // 3 Clickable Zone Hubs (Haidong, Haixi, Lijiang)
         const hubs = [
-          { view: "haidong", name: "大理海东 · 日落海景（2晚）", sub: "D1–D2 工作日抄底·鹿卧山/挖色（点看7点）", xy: hubCoords.haidong, color: "var(--r-warn)", offset: [16, 4, "start"] },
-          { view: "haixi", name: "大理海西 · 跨年日出（2晚）", sub: "D3–D4 跨年 + 1/1日出/廊桥海舌（点看8点）", xy: hubCoords.haixi, color: "var(--r-eco)", offset: [-16, 12, "end"] },
-          { view: "lijiang", name: "丽江 · 4680m雪山古村（2晚）", sub: "D5–D7 4680m大索道/蓝月谷/忠义→返蓉（点看10点）", xy: hubCoords.lijiang, color: "var(--ny)", offset: [14, -4, "start"] }
+          { view: "haidong", name: "大理海东 · 良祝文笔日落（2晚）", sub: "D1–D2 文笔村4组16号 · 鹿卧山/挖色（点看7点）", xy: hubCoords.haidong, color: "var(--r-warn)", offset: [16, 4, "start"] },
+          { view: "haixi", name: "大理海西 · 龙龛可以居（2晚）", sub: "D3–D4 跨年 + 步行5min看1/1日出（点看8点）", xy: hubCoords.haixi, color: "var(--r-eco)", offset: [-16, 12, "end"] },
+          { view: "lijiang", name: "丽江白沙 · 辰曦雪山别苑（2晚）", sub: "D5–D7 180°雪山露台/4680m大索道/返蓉（点看10点）", xy: hubCoords.lijiang, color: "var(--ny)", offset: [14, -4, "start"] }
         ];
         hubs.forEach((h) => {
           const [cx, cy] = h.xy;
@@ -2065,7 +2191,7 @@
         document.getElementById("map-legend").innerHTML = `
           <span class="legend-item"><span class="pill-dot" style="background:var(--primary)"></span>D1 贵阳高铁抵达</span>
           <span class="legend-item"><span class="pill-dot" style="background:var(--r-nw)"></span>★ 推荐海崖/露台（鹿卧山/双廊/挖色）</span>
-          <span class="legend-item"><span class="pill-dot" style="background:var(--ny)"></span>★ 文笔村日落&住宿</span>
+          <span class="legend-item"><span class="pill-dot" style="background:var(--ny)"></span>🏨 已订：良祝文笔日落海景酒店</span>
         `;
       }
 
@@ -2104,8 +2230,8 @@
         applyViewportTransform();
 
         document.getElementById("map-legend").innerHTML = `
-          <span class="legend-item"><span class="pill-dot" style="background:var(--ny)"></span>★ 12/31跨年住宿 & 1/1日出</span>
-          <span class="legend-item"><span class="pill-dot" style="background:var(--r-eco)"></span>★ 廊桥/海舌清静绿道</span>
+          <span class="legend-item"><span class="pill-dot" style="background:var(--ny)"></span>🏨 已订：龙龛可以居(1/1日出)</span>
+          <span class="legend-item"><span class="pill-dot" style="background:var(--r-eco)"></span>★ 才村/廊桥/海舌清静绿道</span>
           <span class="legend-item"><span class="pill-dot" style="background:var(--muted)"></span>○ 随缘逛吃备选（看心情去）</span>
         `;
       }
@@ -2143,7 +2269,7 @@
         vp.appendChild(el("path", { d: cableD, fill: "none", stroke: "var(--ny)", "stroke-width": "2.8", "stroke-dasharray": "4 3" }));
 
         [
-          { lon: 100.268, lat: 26.99, text: "D6 雪山专线约 45min", color: "var(--r-nw)" },
+          { lon: 100.268, lat: 26.99, text: "D6 白沙赴雪山约 25min", color: "var(--r-nw)" },
           { lon: 100.265, lat: 26.83, text: "D5 大理动车抵达 (1.5h)", color: "var(--primary)" },
           { lon: 100.268, lat: 26.735, text: "D7 下午直飞成都 (1.5h)", color: "var(--ny)" }
         ].forEach((n) => {
@@ -2156,9 +2282,9 @@
         applyViewportTransform();
 
         document.getElementById("map-legend").innerHTML = `
-          <span class="legend-item"><span class="pill-dot" style="background:var(--ny)"></span>★ D6 4680m大索道 / D7返蓉机场</span>
-          <span class="legend-item"><span class="pill-dot" style="background:var(--r-nw)"></span>★ 推荐古镇/蓝月谷</span>
-          <span class="legend-item"><span class="pill-dot" style="background:var(--muted)"></span>○ 随缘日出/玉湖村备选</span>
+          <span class="legend-item"><span class="pill-dot" style="background:var(--ny)"></span>🏨 已订白沙辰曦 / 4680m大索道 / 机场</span>
+          <span class="legend-item"><span class="pill-dot" style="background:var(--r-eco)"></span>★ 蓝月谷 & 忠义早市</span>
+          <span class="legend-item"><span class="pill-dot" style="background:var(--muted)"></span>○ 束河/玉湖/日出备选</span>
         `;
       }
 
@@ -2312,7 +2438,7 @@
             </div>
 
             <div class="info-block">
-              <div class="info-block-title">🏨 住宿建议</div>
+              <div class="info-block-title">🏨 住宿安排</div>
               <p>${d.hotel}</p>
             </div>
 
@@ -2390,6 +2516,74 @@
             listEl.appendChild(btn);
           });
         }
+      }
+
+      function copyText(text, btn) {
+        const markDone = () => {
+          const prev = btn.textContent;
+          btn.textContent = "已复制 ✓";
+          btn.classList.add("active");
+          setTimeout(() => {
+            btn.textContent = prev;
+            btn.classList.remove("active");
+          }, 1500);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(markDone).catch(() => fallbackCopy(text, markDone));
+        } else {
+          fallbackCopy(text, markDone);
+        }
+      }
+
+      function fallbackCopy(text, doneCb) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); } catch (e) {}
+        document.body.removeChild(ta);
+        doneCb();
+      }
+
+      function renderBookedHotels() {
+        const container = document.getElementById("booked-hotels");
+        if (!container) return;
+        container.innerHTML = "";
+        BOOKED_HOTELS.forEach((h) => {
+          const box = document.createElement("div");
+          box.className = "hotel-box";
+          box.innerHTML = `
+            <div class="hotel-box-top">
+              <span class="route-tag" style="font-size:12px;color:var(--text);">
+                <span class="pill-dot" style="background:${h.color}"></span>
+                ${h.zone}
+              </span>
+              <span class="badge">${h.dates}</span>
+            </div>
+            <div class="hotel-name">${h.name}</div>
+            <div class="hotel-meta">${h.roomMeta}</div>
+            <div class="hotel-addr">📍 ${h.address}</div>
+            <div class="hotel-meta">${h.note}</div>
+            <div class="hotel-actions">
+              <button type="button" class="btn btn-square" data-copy-addr="1" style="font-size:12px;padding:4px 10px;">复制地址</button>
+              <button type="button" class="btn btn-square" data-loc-hotel="1" style="font-size:12px;padding:4px 10px;">地图定位</button>
+            </div>
+          `;
+          const copyBtn = box.querySelector("[data-copy-addr]");
+          const locBtn = box.querySelector("[data-loc-hotel]");
+          copyBtn.addEventListener("click", () => copyText(h.address, copyBtn));
+          locBtn.addEventListener("click", () => {
+            activeMapView = h.mapView;
+            selectedSpotId = h.spotId;
+            resetZoom();
+            renderAll();
+            document.getElementById("map-stage").scrollIntoView({ behavior: "smooth", block: "nearest" });
+          });
+          container.appendChild(box);
+        });
       }
 
       function renderChecklist() {
@@ -2561,6 +2755,7 @@
         renderControls();
         renderMap();
         renderSidebar();
+        renderBookedHotels();
         renderChecklist();
         renderPacking();
       }
